@@ -1,0 +1,2719 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BIOCERT AGROASESORES | Cultivando Certificaciones, Cosechando Confianza</title>
+  <meta name="description" content="Consultoría especializada, auditorías internas ISO 19011, validación FDA PCQI y gestión ambiental RUA para fincas y empacadoras desde Apartadó, Urabá hacia toda Colombia.">
+  <meta name="keywords" content="BIOCERT AGROASESORES, GLOBALG.A.P., PRIMUS GFS, FDA PCQI, RUA ambiental, auditoría interna ISO 19011, Urabá, Apartadó, agroexportación">
+  <meta name="author" content="Jhoybert David Valencia Morales - BIOCERT AGROASESORES">
+  <meta name="theme-color" content="#0D5C2E">
+
+  <!-- Open Graph / Vista previa profesional al compartir en WhatsApp y LinkedIn -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BIOCERT AGROASESORES">
+  <meta property="og:title" content="BIOCERT AGROASESORES | Blindaje Técnico e Inocuidad Agroexportadora">
+  <meta property="og:description" content="Cultivando Certificaciones, Cosechando Confianza. Consultoría PCQI, GLOBALG.A.P., PRIMUS GFS, SMETA y Reporte RUA desde Urabá y Córdoba para toda Colombia.">
+  <meta property="og:url" content="https://biocert.netlify.app/">
+  <meta property="og:image" content="https://biocert.netlify.app/compartir-biocert.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo de BIOCERT AGROASESORES">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://biocert.netlify.app/compartir-biocert.jpg">
+  <meta name="twitter:title" content="BIOCERT AGROASESORES | Cultivando Certificaciones, Cosechando Confianza">
+  <meta name="twitter:description" content="Consultoría técnica, auditorías ISO 19011, firma FDA PCQI y gestión ambiental RUA.">
+
+  <!-- Favicon vectorial institucional -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230D5C2E'/%3E%3Ccircle cx='32' cy='22' r='10' fill='%23F4A226'/%3E%3Cpath d='M14 42 Q32 28 50 42 Q32 54 14 42 Z' fill='%237CE848'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <style>
+    :root {
+      --bg: #031109;
+      --bg-2: #071E11;
+      --card: rgba(11, 37, 22, 0.90);
+      --card-hi: rgba(15, 49, 30, 0.95);
+      --forest: #0D5C2E;
+      --leaf: #478E26;
+      --neon: #7CE848;
+      --gold: #F4A226;
+      --txt: #F1F8F3;
+      --mute: #A7C0B0;
+      --border: rgba(124, 232, 72, 0.16);
+      --border-hi: rgba(124, 232, 72, 0.40);
+      --shadow-soft: 0 18px 42px -12px rgba(0, 0, 0, 0.55);
+    }
+    body.light-theme {
+      --bg: #F8FBF9;
+      --bg-2: #EEF6F1;
+      --card: #FFFFFF;
+      --card-hi: #F4FAF6;
+      --forest: #0F5E30;
+      --leaf: #3E8420;
+      --neon: #0F5E30;
+      --gold: #D68612;
+      --txt: #1A2B21;
+      --mute: #4E6658;
+      --border: rgba(15, 94, 48, 0.12);
+      --border-hi: rgba(15, 94, 48, 0.28);
+      --shadow-soft: 0 14px 36px -12px rgba(15, 94, 48, 0.08);
+      background-image:
+        radial-gradient(circle at 12% 6%, rgba(78, 150, 43, 0.06), transparent 45%),
+        radial-gradient(circle at 88% 16%, rgba(232, 157, 37, 0.05), transparent 40%);
+    }
+    body.light-theme .scan-line { display: none; }
+    body.light-theme .sys-bar,
+    body.light-theme footer { background: #0C3F22; color: #DCEEE3; }
+    body.light-theme header { background: rgba(255, 255, 255, 0.94); }
+    body.light-theme .hud-card,
+    body.light-theme .mod-card,
+    body.light-theme .diag-box,
+    body.light-theme .val-box,
+    body.light-theme .sum-card,
+    body.light-theme .roi-card,
+    body.light-theme .gantt-card,
+    body.light-theme .tab-panel,
+    body.light-theme .cfg-panel,
+    body.light-theme .srv-card,
+    body.light-theme .radar-card,
+    body.light-theme .case-card,
+    body.light-theme .vid-card,
+    body.light-theme .seal-badge,
+    body.light-theme .cta-banner,
+    body.light-theme details.dir-panel {
+      background: #FFFFFF;
+      box-shadow: var(--shadow-soft);
+    }
+    body.light-theme .hero p.lead,
+    body.light-theme .std-item p,
+    body.light-theme .srv-list,
+    body.light-theme .mod-card ul,
+    body.light-theme #diagMsg,
+    body.light-theme .sum-row strong,
+    body.light-theme .trace-node strong { color: #243B2E; }
+    body.light-theme .std-item,
+    body.light-theme .kpi-box,
+    body.light-theme .diag-res,
+    body.light-theme .val-result,
+    body.light-theme .dir-item,
+    body.light-theme .opt-btn,
+    body.light-theme .chk-lbl,
+    body.light-theme .roi-box,
+    body.light-theme .gantt-row,
+    body.light-theme .inp {
+      background: #F5FAF7;
+      color: #1A2B21;
+    }
+    body.light-theme .crop-tags span,
+    body.light-theme .diag-q label,
+    body.light-theme .trace-node {
+      background: #F8FCF9;
+      color: #1E382A;
+    }
+    body.light-theme .tab,
+    body.light-theme .flt-pill { background: #FFFFFF; color: #243B2E; }
+    body.light-theme .tab.active,
+    body.light-theme .flt-pill.active { background: #0F5E30; color: #FFFFFF; }
+    body.light-theme .btn { color: #FFFFFF; background: linear-gradient(135deg, #E09219, #C97D0C); }
+    body.light-theme .btn.g { color: #0F5E30; background: #EEF6F1; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg);
+      color: var(--txt);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15.5px;
+      line-height: 1.72;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 14% 10%, rgba(124, 232, 72, 0.14), transparent 40%),
+        radial-gradient(circle at 86% 20%, rgba(244, 162, 38, 0.08), transparent 36%),
+        linear-gradient(rgba(124, 232, 72, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(124, 232, 72, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 52px 52px, 52px 52px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    h1, h2, h3, h4, .disp { font-family: 'Montserrat', sans-serif; letter-spacing: -0.015em; line-height: 1.25; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    a { color: inherit; text-decoration: none; }
+    .w { max-width: 1120px; margin: 0 auto; padding: 0 26px; }
+
+    .reveal-sec {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal-sec.visible { opacity: 1; transform: translateY(0); }
+
+    /* BARRA DE PROGRESO DE LECTURA */
+    .read-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--neon), var(--gold));
+      z-index: 100;
+      transition: width 0.12s ease-out;
+    }
+
+    /* BARRA SUPERIOR */
+    .sys-bar {
+      background: #020A05;
+      border-bottom: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--mute);
+      padding: 7px 0;
+    }
+    .sys-bar .w {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .led {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--neon);
+      box-shadow: 0 0 10px var(--neon);
+      margin-right: 7px;
+      animation: pulseLed 1.8s infinite;
+    }
+    @keyframes pulseLed {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    /* HEADER */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 25, 15, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    header .w {
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; flex-shrink: 0; }
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .brand-logo img { width: 100%; height: 100%; object-fit: contain; }
+    .brand-txt strong { font-family: 'Montserrat', sans-serif; font-size: 18px; font-weight: 800; display: block; line-height: 1; }
+    .brand-txt strong span { color: var(--neon); }
+    .brand-txt small { font-size: 9px; font-weight: 700; letter-spacing: 0.2em; color: var(--gold); display: block; margin-top: 3px; }
+    .main-nav { display: flex; align-items: center; gap: 16px; }
+    .main-nav a { font-size: 13px; font-weight: 600; color: var(--mute); transition: color .2s; white-space: nowrap; }
+    .main-nav a:hover { color: var(--neon); }
+    .mob-btn {
+      display: none;
+      background: rgba(122, 214, 79, 0.1);
+      border: 1px solid var(--border);
+      color: var(--txt);
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .mob-drawer {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      z-index: 48;
+      max-height: calc(100vh - 74px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      background: var(--bg-2);
+      border-bottom: 1px solid var(--border-hi);
+      padding: 16px 22px;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .mob-drawer.open { display: flex; }
+    .mob-drawer a { display: flex; align-items: center; flex-shrink: 0; min-height: 46px; padding: 10px 14px; border-radius: 10px; background: rgba(122, 214, 79, 0.06); font-weight: 600; font-size: 16px; }
+    .mob-drawer .drawer-quote { justify-content: center; background: var(--gold); color: #1A1102; font-weight: 700; }
+    @media(max-width: 1100px) {
+      .main-nav { display: none; }
+      .mob-btn { display: inline-flex; }
+    }
+
+    /* BOTONES */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 13px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--gold), #D48712);
+      color: #1A1102;
+      box-shadow: 0 8px 20px -6px rgba(232, 157, 37, 0.35);
+      transition: transform .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn.g {
+      background: rgba(122, 214, 79, 0.08);
+      color: var(--txt);
+      border: 1px solid var(--border-hi);
+      box-shadow: none;
+    }
+
+    /* HERO */
+    .hero { padding: 68px 0 72px; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; }
+    @media(max-width: 920px) { .hero-grid { grid-template-columns: 1fr; } }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(122, 214, 79, 0.09);
+      border: 1px solid var(--border-hi);
+      color: var(--neon);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin-bottom: 18px;
+    }
+    .hero h1 { font-size: clamp(30px, 4vw, 46px); font-weight: 800; line-height: 1.15; margin-bottom: 14px; }
+    .hero h1 span { color: var(--gold); }
+    .marquee-band {
+      width: 100%;
+      overflow: hidden;
+      background: linear-gradient(90deg, rgba(13, 92, 46, 0.45), rgba(7, 30, 17, 0.85), rgba(13, 92, 46, 0.45));
+      border-top: 1px solid rgba(244, 162, 38, 0.28);
+      border-bottom: 1px solid rgba(124, 232, 72, 0.24);
+      padding: 13px 0;
+      position: relative;
+      user-select: none;
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 24s linear infinite;
+    }
+    .marquee-band:hover .marquee-track { animation-play-state: paused; }
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding-right: 48px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .marquee-item span {
+      background: linear-gradient(90deg, var(--neon), var(--gold), var(--neon));
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: sloganShimmer 4s linear infinite;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes sloganShimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+    .hero p.lead { font-size: 16px; color: #D4E6DB; max-width: 560px; margin-bottom: 26px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+    .crop-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .crop-tags span {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+    }
+    .crop-tags .txt { font-weight: inherit; }
+    .crop-tags i { color: var(--neon); margin-right: 6px; }
+
+    /* VITRINA DE SELLOS INTERNACIONALES Y REGULATORIOS */
+    .seals-strip {
+      padding: 32px 0;
+      border-top: 1px solid var(--border);
+      background: rgba(124, 232, 72, 0.02);
+    }
+    .seals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .seal-badge {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 12px;
+      text-align: center;
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .seal-badge:hover { transform: translateY(-2px); border-color: var(--border-hi); }
+    .seal-badge strong {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--neon);
+    }
+    .seal-badge span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--mute);
+      margin-top: 3px;
+    }
+
+    /* TARJETA HERO */
+    .hud-card {
+      background: linear-gradient(165deg, rgba(14, 47, 29, 0.92), rgba(5, 19, 11, 0.96));
+      border: 1px solid var(--border-hi);
+      border-radius: 26px;
+      padding: 26px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+    }
+    .scan-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--neon), transparent);
+      opacity: 0.5;
+      animation: scanMove 4.8s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes scanMove {
+      0% { top: 0%; }
+      100% { top: 100%; }
+    }
+    .logo-stage {
+      background: #FFFFFF;
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      min-height: 148px;
+      gap: 8px;
+      border: 1px solid rgba(15, 94, 48, 0.08);
+    }
+    .logo-stage img { height: 220px; width: auto; max-width: 100%; object-fit: contain; }
+    .trace-flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+    .trace-node {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 8px;
+      text-align: center;
+      transition: all .4s ease;
+    }
+    .trace-node.active { background: rgba(122, 214, 79, 0.12); border-color: var(--border-hi); transform: translateY(-2px); }
+    .trace-node i { color: var(--gold); font-size: 15px; display: block; margin-bottom: 4px; }
+    .trace-node strong { font-size: 11px; display: block; }
+    .trace-node span { font-size: 10px; color: var(--mute); }
+    .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+    .kpi-box { background: rgba(4, 15, 9, 0.65); border: 1px solid var(--border); border-radius: 14px; padding: 12px 6px; }
+    .kpi-box strong { font-family: 'Montserrat', sans-serif; font-size: 20px; font-weight: 800; color: var(--gold); display: block; }
+    .kpi-box span { font-size: 11.5px; color: var(--mute); }
+
+    /* SECCIONES CON MAYOR AIRE VISUAL */
+    section.blk { padding: 84px 0; border-top: 1px solid var(--border); }
+    .sec-tag {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--neon);
+      background: rgba(122, 214, 79, 0.08);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .sec-hd { max-width: 680px; margin-bottom: 36px; }
+    .sec-hd h2 { font-size: clamp(25px, 3vw, 35px); font-weight: 800; margin-bottom: 10px; }
+    .sec-hd p { color: var(--mute); font-size: 15.5px; }
+
+    /* TABS Y PÍLDORAS DE FILTRO */
+    .tabs, .flt-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .tab, .flt-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: #D7EBDF;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all .2s;
+    }
+    .tab.active, .flt-pill.active { background: var(--forest); border-color: var(--border-hi); color: #fff; }
+    .tab-panel { background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 28px; }
+    .std-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px; margin-top: 20px; }
+    .std-item { background: rgba(4, 17, 10, 0.55); border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
+    .std-item h4 { color: var(--neon); font-size: 15.5px; margin-bottom: 6px; }
+    .std-item p { font-size: 13.5px; color: #C5DBCE; }
+
+    /* SERVICIOS */
+    .srv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(295px, 100%), 1fr)); gap: 20px; }
+    .srv-card, .radar-card, .case-card, .vid-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    .srv-card:hover, .radar-card:hover, .case-card:hover, .vid-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-hi);
+      box-shadow: var(--shadow-soft);
+    }
+    .srv-card::before, .case-card::before, .vid-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .3s;
+      background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(124, 232, 72, 0.12), transparent 65%);
+    }
+    .srv-card:hover::before, .case-card:hover::before, .vid-card:hover::before { opacity: 1; }
+    .srv-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .srv-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: rgba(122, 214, 79, 0.10);
+      color: var(--neon);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+    .srv-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(122, 214, 79, 0.08);
+      color: var(--gold);
+    }
+    .srv-card h3 { font-size: 17.5px; margin-bottom: 8px; }
+    .srv-card p { font-size: 14px; color: var(--mute); margin-bottom: 14px; }
+    .srv-list { list-style: none; display: grid; gap: 7px; font-size: 13px; margin-bottom: 18px; }
+    .srv-list i { color: var(--neon); margin-right: 7px; }
+    details.srv-acc {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-bottom: 14px;
+    }
+    details.srv-acc summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--neon);
+    }
+    details.srv-acc summary::-webkit-details-marker { display: none; }
+    details.srv-acc[open] summary .acc-chev { transform: rotate(180deg); }
+    .acc-chev { transition: transform .2s ease; }
+
+    /* PANELES PLEGABLES LIMPIOS */
+    details.dir-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 24px;
+    }
+    details.dir-panel summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      gap: 12px;
+    }
+
+    /* CAJAS COMPACTAS */
+    .diag-box, .val-box {
+      background: var(--card);
+      border: 1px solid var(--border-hi);
+      border-radius: 24px;
+      padding: 30px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+    @media(max-width: 860px) { .diag-box, .val-box { grid-template-columns: 1fr; } }
+    .diag-q { display: grid; gap: 9px; margin-top: 12px; }
+    .diag-q label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--border);
+      padding: 11px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+    .diag-q input { width: 17px; height: 17px; accent-color: var(--forest); }
+    .diag-res, .val-result {
+      background: rgba(4, 17, 10, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .meter-track { height: 9px; background: rgba(122, 214, 79, 0.14); border-radius: 999px; overflow: hidden; margin: 12px 0; }
+    .meter-fill { height: 100%; width: 40%; background: linear-gradient(90deg, #E06D53, var(--gold), var(--leaf)); transition: width .35s; }
+
+    /* VIDEOS */
+    .vid-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 20px; }
+    .vid-thumb {
+      height: 155px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #114D2B, #092917);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+    .play-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .vid-dur {
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #FFFFFF;
+      background: rgba(0, 0, 0, 0.65);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    /* VALIDADOR */
+    .val-form { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .inp {
+      flex: 1;
+      min-width: 190px;
+      background: rgba(4, 17, 10, 0.7);
+      border: 1px solid var(--border-hi);
+      color: #fff;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-family: 'JetBrains Mono', monospace;
+      outline: none;
+    }
+
+    /* CONFIGURADOR + MAPA */
+    .cfg-wrap { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 26px; align-items: start; }
+    @media(max-width: 920px) { .cfg-wrap { grid-template-columns: 1fr; } }
+    .cfg-panel { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 26px; display: grid; gap: 20px; }
+    .lbl { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--neon); margin-bottom: 8px; }
+    .opt-grid, .chk-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+    @media(max-width: 560px) { .opt-grid, .chk-grid { grid-template-columns: 1fr; } }
+    .opt-btn, .chk-lbl {
+      color: var(--txt);
+      background: rgba(4, 17, 10, 0.55);
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      border-radius: 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+    .opt-btn.active { background: rgba(122, 214, 79, 0.14); border-color: var(--neon); }
+    .chk-lbl { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+    .chk-lbl input { accent-color: var(--forest); }
+    #gpsMap { height: 220px; width: 100%; border-radius: 16px; border: 1px solid var(--border-hi); z-index: 1; }
+    .sum-card {
+      position: sticky;
+      top: 92px;
+      background: var(--card);
+      border: 1px solid rgba(232, 157, 37, 0.45);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: var(--shadow-soft);
+    }
+    .sum-row { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 13.5px; }
+    .sum-row span:first-child { color: var(--mute); }
+
+    /* BANNER FINAL DE CIERRE EJECUTIVO */
+    .cta-banner {
+      background: linear-gradient(145deg, rgba(13, 92, 46, 0.55), rgba(7, 30, 17, 0.92));
+      border: 1px solid var(--border-hi);
+      border-radius: 26px;
+      padding: 36px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* MODAL GENÉRICO */
+    .modal-bg { position: fixed; inset: 0; z-index: 90; background: rgba(4, 14, 8, 0.78); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 20px; }
+    .modal-bg.open { display: flex; }
+    .modal-box { background: var(--card); border: 1px solid var(--border-hi); border-radius: 22px; max-width: 640px; width: 100%; padding: 26px; }
+
+    /* FOOTER, WA Y VOLVER ARRIBA */
+    footer { background: #04110A; border-top: 1px solid var(--border); padding: 42px 0; font-size: 13.5px; color: var(--mute); }
+    footer .w { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 18px; }
+    .wa-float {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 60;
+      background: #22C55E;
+      color: #FFFFFF;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 24px rgba(34, 197, 94, 0.35);
+    }
+    .top-float {
+      position: fixed;
+      right: 20px;
+      bottom: 74px;
+      z-index: 59;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--card-hi);
+      border: 1px solid var(--border-hi);
+      color: var(--neon);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+    }
+    .top-float.show { display: inline-flex; }
+
+    /* MÓVIL Y TABLET: texto legible, zonas táctiles de 44px y nada fuera de pantalla.
+       "screen" evita que estos ajustes alteren la exportación a PDF. */
+    @media screen and (max-width: 960px) {
+      body { font-size: 16px; overflow-wrap: break-word; }
+      img, video, iframe, embed, object { max-width: 100%; }
+      .w { padding: 0 20px; }
+      section.blk { padding: 60px 0; scroll-margin-top: 60px; }
+      .hero { padding: 44px 0 52px; }
+      .hero-grid, .diag-box, .val-box, .cfg-wrap { grid-template-columns: minmax(0, 1fr); }
+      .hero-grid > *, .diag-box > *, .val-box > *, .cfg-wrap > *, .cfg-panel > *, .cfg-panel > * > *, .diag-res > * { min-width: 0; }
+      .sum-card { position: static; }
+
+      /* Texto de lectura */
+      p, li, .m-txt, .sec-hd p, .std-item p, .srv-card p, .srv-list, .diag-q label, .chk-lbl, .opt-btn, .tab, .flt-pill,
+      .btn, .inp, .sum-row, details.dir-panel summary, details.srv-acc summary, footer, .wa-float { font-size: 16px !important; }
+      .std-item h4, .srv-card h3, .case-card h3, .radar-card h3, .vid-card h3 { font-size: 18px !important; }
+      .crop-tags span, .seal-badge span, .kpi-box span { font-size: 14px; }
+      .seal-badge strong { font-size: 15px; }
+      .m-cap, .sys-bar, .pill, .sec-tag, .srv-code, .lbl, .vid-dur, .trace-node strong, .trace-node span { font-size: 13px !important; }
+      .brand-txt small { font-size: 10px; letter-spacing: 0.14em; }
+
+      /* Zonas táctiles */
+      .btn, .tab, .flt-pill, .opt-btn, .chk-lbl, .diag-q label, .inp, a.srv-code, button.srv-code, .wa-float,
+      details.dir-panel summary, details.srv-acc summary { min-height: 44px; }
+      .btn, .flt-pill, .m-ico { min-width: 44px; }
+      .btn { max-width: 100%; text-align: center; line-height: 1.3; }
+      .m-tap { display: inline-flex !important; align-items: center; min-height: 44px; }
+      summary.m-tap { display: flex !important; }
+      .m-tap { gap: 6px; }
+      .m-ico { justify-content: center; }
+      .m-ico i { font-size: 18px !important; }
+      a.srv-code, button.srv-code { display: inline-flex; align-items: center; justify-content: center; padding: 4px 14px; }
+      input[type="range"] { height: 44px; }
+      .diag-q input, .chk-lbl input { width: 20px; height: 20px; flex-shrink: 0; }
+      .top-float { width: 44px; height: 44px; bottom: 76px; }
+      #gpsMap .leaflet-control-zoom a { width: 44px; height: 44px; line-height: 44px; }
+
+      /* Filas que pasan a la línea siguiente en lugar de desbordar */
+      .m-wrap { flex-wrap: wrap; gap: 6px 12px; }
+      .m-grow { flex: 1 1 180px; }
+      .sum-row strong { text-align: right; min-width: 0; overflow-wrap: anywhere; }
+      .sys-bar { padding: 4px 0; }
+      .sys-bar .w { gap: 0 12px; }
+
+      .modal-bg { padding: 16px; }
+      .modal-box { max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; }
+      footer { padding-bottom: 96px; }
+      .m-left { text-align: left !important; }
+    }
+    @media screen and (max-width: 560px) {
+      .w { padding: 0 16px; }
+      .sys-right { width: 100%; justify-content: space-between; flex-wrap: nowrap !important; line-height: 1.5; }
+      .sys-right > span:last-child { gap: 0 !important; }
+      .hd-quote { display: none; }
+      .m-stack { grid-template-columns: minmax(0, 1fr) !important; }
+      .hero-actions .btn, .cta-banner .btn { width: 100%; }
+      .hud-card, .tab-panel, .cfg-panel, .sum-card, .srv-card, .case-card, .radar-card, .vid-card, .modal-box { padding: 18px !important; }
+      .diag-box, .val-box, .diag-res, .val-result, details.dir-panel { padding: 16px !important; }
+      .cta-banner { padding: 24px 18px; }
+      .sec-hd { margin-bottom: 26px; }
+      .seals-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .trace-flow { grid-template-columns: minmax(0, 1fr); }
+      .trace-node { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 8px; align-items: center; text-align: left; padding: 10px 14px; }
+      .trace-node i { grid-row: span 2; margin: 0; font-size: 18px; }
+      .kpi-box { padding: 12px 4px; }
+      .kpi-box span { display: block; font-size: 13px; line-height: 1.35; }
+      .marquee-band { padding: 10px 0; }
+      .wa-float { width: 52px; height: 52px; padding: 0; justify-content: center; right: 16px; bottom: 16px; }
+      .wa-float i { font-size: 26px !important; }
+      .wa-float span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    }
+    @media screen and (max-width: 350px) {
+      .brand-logo { display: none; }
+      .brand { min-height: 44px; }
+    }
+
+    @media print {
+      body { background: #FFFFFF !important; color: #111827 !important; }
+      .read-progress, .sys-bar, header, .mob-drawer, .wa-float, .top-float, .modal-bg, #inicio, .seals-strip, #nosotros, #normas, #servicios, #libro, #webinars, #validador, #liderazgo, #cierre-cta, .cfg-panel, .no-print { display: none !important; }
+      section.blk { border: none !important; padding: 0 !important; }
+      .cfg-wrap { display: block !important; }
+      .sum-card { position: static !important; border: 2px solid #0F5E30 !important; box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="read-progress" id="readProgress"></div>
+
+  <!-- BARRA SUPERIOR -->
+  <div class="sys-bar">
+    <div class="w">
+      <span><i class="led"></i><span data-i18n="sys_left">BIOCERT AGROASESORES • APARTADÓ, URABÁ</span></span>
+      <span class="sys-right" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+        <span><span data-i18n="sys_right">COBERTURA NACIONAL</span> • <strong id="liveClock" style="color:var(--gold)">COL 00:00</strong></span>
+        <span style="display:inline-flex;align-items:center;gap:10px">
+          <a class="m-tap m-ico" href="https://www.linkedin.com/in/biocert-agroasesores-b430573a7/" target="_blank" rel="noopener" aria-label="LinkedIn BIOCERT AGROASESORES" title="LinkedIn Oficial" style="color:var(--txt);transition:color .2s"><i class="fa-brands fa-linkedin" style="font-size:13px;color:var(--neon)"></i></a>
+          <a class="m-tap m-ico" href="https://www.instagram.com/p/DdHMYy3gKJj/" target="_blank" rel="noopener" aria-label="Instagram BIOCERT AGROASESORES" title="Instagram Oficial" style="color:var(--txt);transition:color .2s"><i class="fa-brands fa-instagram" style="font-size:13px;color:var(--gold)"></i></a>
+        </span>
+      </span>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="w">
+      <a href="#inicio" class="brand">
+        <div class="brand-logo">
+          <img id="navLogoImg" src="logo-biocert-emblema.jpg" width="192" height="192" alt="">
+        </div>
+        <div class="brand-txt">
+          <strong>BIO<span>CERT</span></strong>
+          <small>AGROASESORES</small>
+        </div>
+      </a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#nosotros" data-i18n="nav_about">Quiénes Somos</a>
+        <a href="#normas" data-i18n="nav_norms">Estándares y RUA</a>
+        <a href="#servicios" data-i18n="nav_services">Servicios</a>
+        <a href="#libro" data-i18n="nav_book">Libro</a>
+        <a href="#webinars" data-i18n="nav_webinars">Webinars</a>
+        <a href="#validador" data-i18n="nav_validator">Certificados</a>
+        <a href="#configurador" data-i18n="nav_config">Configurador</a>
+        <a href="#liderazgo" data-i18n="nav_lead">Liderazgo</a>
+      </nav>
+      <div class="hd-actions" style="display:flex;align-items:center;gap:7px">
+        <button type="button" id="langToggleBtn" class="btn g" style="padding:8px 11px;font-size:11.5px;font-family:'JetBrains Mono',monospace" title="Switch Language / Cambiar Idioma">
+          <i class="fa-solid fa-globe"></i> <span id="langLabel">EN</span>
+        </button>
+        <button type="button" id="themeToggleBtn" class="btn g" style="padding:8px 11px;font-size:12px" title="Cambiar tema">
+          <i class="fa-solid fa-sun" id="themeIcon"></i>
+        </button>
+        <a href="#configurador" class="btn hd-quote" style="padding:9px 14px;font-size:12px" data-i18n="btn_quote">
+          Cotizar
+        </a>
+        <button type="button" class="mob-btn" id="mobMenuBtn" aria-label="Menú" aria-expanded="false" aria-controls="mobDrawer">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+    <nav class="mob-drawer" id="mobDrawer" aria-label="Menú móvil">
+      <a href="#nosotros" data-i18n="nav_about">Quiénes Somos y Orígenes</a>
+      <a href="#normas" data-i18n="nav_norms">Estándares y RUA</a>
+      <a href="#servicios" data-i18n="nav_services">Portafolio de Servicios</a>
+      <a href="#libro" data-i18n="nav_book">Manual Táctico del Implementador (Libro)</a>
+      <a href="#webinars" data-i18n="nav_webinars">Webinars y Videos</a>
+      <a href="#validador" data-i18n="nav_validator">Validar Certificado</a>
+      <a href="#configurador" data-i18n="nav_config">Configurador + Mapa GPS</a>
+      <a href="#liderazgo" data-i18n="nav_lead">Dirección Técnica</a>
+      <a href="#configurador" class="drawer-quote" data-i18n="btn_quote">Cotizar</a>
+    </nav>
+  </header>
+
+  <div class="mob-drawer" id="mobDrawer">
+    <a href="#nosotros" data-i18n="nav_about">Quiénes Somos y Orígenes</a>
+    <a href="#normas" data-i18n="nav_norms">Estándares y RUA</a>
+    <a href="#servicios" data-i18n="nav_services">Portafolio de Servicios</a>
+    <a href="#libro" data-i18n="nav_book">Manual Táctico del Implementador (Libro)</a>
+    <a href="#webinars" data-i18n="nav_webinars">Webinars y Videos</a>
+    <a href="#validador" data-i18n="nav_validator">Validar Certificado</a>
+    <a href="#configurador" data-i18n="nav_config">Configurador + Mapa GPS</a>
+    <a href="#liderazgo" data-i18n="nav_lead">Dirección Técnica</a>
+  </div>
+
+  <!-- PORTADA -->
+  <section id="inicio" class="hero">
+    <div class="w hero-grid">
+      <div>
+        <div class="pill">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>PCQI • GLOBALG.A.P. • PRIMUS GFS • RUA</span>
+        </div>
+        <h1 data-i18n="hero_title">Blindaje técnico e inocuidad para el <span>agro exportador</span>.</h1>
+        <p class="lead" data-i18n="hero_lead">
+          Consultoría, auditoría interna ISO 19011, validación PCQI y gestión ambiental RUA para fincas y empacadoras desde <strong>Urabá y Córdoba</strong> hacia toda Colombia.
+        </p>
+        <div class="hero-actions">
+          <a href="#configurador" class="btn">
+            <i class="fa-solid fa-location-crosshairs"></i> <span data-i18n="hero_cta1">Configurar Alcance y Mapa GPS</span>
+          </a>
+          <a href="#servicios" class="btn g" data-i18n="hero_cta2">
+            Ver Servicios
+          </a>
+        </div>
+        <div class="crop-tags">
+          <span><i class="fa-solid fa-lemon"></i><span data-i18n="crop_1">Lima Tahití</span></span>
+          <span><i class="fa-solid fa-seedling"></i><span data-i18n="crop_2">Banano y Plátano</span></span>
+          <span><i class="fa-solid fa-leaf"></i><span data-i18n="crop_3">Palma y Coco</span></span>
+          <span><i class="fa-solid fa-apple-whole"></i><span data-i18n="crop_4">Aguacate Hass</span></span>
+        </div>
+      </div>
+
+      <div class="hud-card">
+        <div class="scan-line"></div>
+        <div class="logo-stage">
+          <img id="mainLogoImg" src="logo-biocert.jpg" width="869" height="880" alt="Logo oficial BIOCERT AGROASESORES" onerror="this.style.display='none';document.getElementById('logoFallback').style.display='block'">
+          <div id="logoFallback" style="display:none;text-align:center">
+            <div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:30px;color:#0F5E30">BIO<span style="color:#4E962B">CERT</span></div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:.26em;color:#0F5E30">AGROASESORES</div>
+          </div>
+        </div>
+
+        <div class="trace-flow" id="traceFlow">
+          <div class="trace-node active">
+            <i class="fa-solid fa-tractor"></i>
+            <strong data-i18n="node_1">01. FINCA</strong>
+            <span data-i18n="node_1_d">GLOBALG.A.P. / LMR</span>
+          </div>
+          <div class="trace-node">
+            <i class="fa-solid fa-boxes-packing"></i>
+            <strong data-i18n="node_2">02. EMPAQUE</strong>
+            <span>PRIMUS / CoC / PCQI</span>
+          </div>
+          <div class="trace-node">
+            <i class="fa-solid fa-ship"></i>
+            <strong data-i18n="node_3">03. EXPORTACIÓN</strong>
+            <span data-i18n="node_3_d">FDA / UE / RUA</span>
+          </div>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi-box"><strong>+7</strong><span data-i18n="kpi_1">Años experiencia</span></div>
+          <div class="kpi-box"><strong>+12</strong><span data-i18n="kpi_2">Normas y RUA</span></div>
+          <div class="kpi-box"><strong>100%</strong><span data-i18n="kpi_3">Campo y Planta</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BANDA EN MOVIMIENTO DEL ESLOGAN -->
+  <div class="marquee-band" aria-label="Eslogan institucional en movimiento">
+    <div class="marquee-track">
+      <div class="marquee-item"><i class="fa-solid fa-seedling" style="color:var(--gold)"></i><span data-i18n="hero_slogan">“Cultivando Certificaciones, Cosechando Confianza.”</span></div>
+      <div class="marquee-item"><i class="fa-solid fa-shield-halved" style="color:var(--neon)"></i><span data-i18n="hero_slogan">“Cultivando Certificaciones, Cosechando Confianza.”</span></div>
+      <div class="marquee-item"><i class="fa-solid fa-seedling" style="color:var(--gold)"></i><span data-i18n="hero_slogan">“Cultivando Certificaciones, Cosechando Confianza.”</span></div>
+      <div class="marquee-item"><i class="fa-solid fa-shield-halved" style="color:var(--neon)"></i><span data-i18n="hero_slogan">“Cultivando Certificaciones, Cosechando Confianza.”</span></div>
+      <div class="marquee-item"><i class="fa-solid fa-seedling" style="color:var(--gold)"></i><span data-i18n="hero_slogan">“Cultivando Certificaciones, Cosechando Confianza.”</span></div>
+      <div class="marquee-item"><i class="fa-solid fa-shield-halved" style="color:var(--neon)"></i><span data-i18n="hero_slogan">“Cultivando Certificaciones, Cosechando Confianza.”</span></div>
+    </div>
+  </div>
+
+  <!-- VITRINA DE ESTÁNDARES INTERNACIONALES Y REGULATORIOS -->
+  <div class="seals-strip reveal-sec">
+    <div class="w">
+      <div class="m-cap mono" style="font-size:11px;color:var(--mute);text-align:center;letter-spacing:.08em" data-i18n="seals_title">
+        ESTÁNDARES INTERNACIONALES Y MARCOS REGULATORIOS QUE RESPALDAMOS
+      </div>
+      <div class="seals-grid">
+        <div class="seal-badge"><strong>GLOBALG.A.P.</strong><span data-i18n="seal_1">IFA v6 &amp; CoC</span></div>
+        <div class="seal-badge"><strong>PRIMUS GFS</strong><span data-i18n="seal_2">Finca y Empaque v3.2</span></div>
+        <div class="seal-badge"><strong>FDA FSMA</strong><span data-i18n="seal_3">PCQI • 21 CFR 117</span></div>
+        <div class="seal-badge"><strong>ICA / INVIMA</strong><span data-i18n="seal_4">Res. 0824 &amp; 2674</span></div>
+        <div class="seal-badge"><strong>SMETA / GRASP</strong><span data-i18n="seal_5">Comercio Ético y Social</span></div>
+        <div class="seal-badge"><strong>RUA / IDEAM</strong><span data-i18n="seal_6">Gestión Ambiental</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIÉNES SOMOS -->
+  <section id="nosotros" class="blk reveal-sec">
+    <div class="w">
+      <div class="diag-box" style="margin-bottom:28px">
+        <div>
+          <span class="sec-tag" data-i18n="about_tag">ORÍGENES • URABÁ Y CÓRDOBA PARA TODO EL PAÍS</span>
+          <h2 style="font-size:clamp(24px,3vw,32px);font-weight:800;margin-bottom:10px" data-i18n="about_title">¿Quiénes Somos?</h2>
+          <p style="font-size:15px;margin-bottom:10px" data-i18n="about_p1">
+            Nacemos en <strong style="color:var(--neon)">Urabá y Córdoba</strong> con proyección nacional para fortalecer la inocuidad, sostenibilidad y competitividad del agro exportador colombiano.
+          </p>
+          <p style="font-size:14.5px;color:var(--mute)" data-i18n="about_p2">
+            Articulamos toda la cadena: desde la <strong>sanidad del cultivo</strong> y el <strong>registro ICA de la central de empaque</strong>, hasta la aprobación de auditorías <strong>GFSI</strong> y normativa <strong>FDA</strong>.
+          </p>
+        </div>
+        <div class="diag-res" style="display:grid;gap:11px">
+          <div class="m-txt" style="font-size:13.5px" data-i18n="about_c1"><strong style="color:var(--neon)">1. Campo:</strong> Sanidad vegetal, LMR y trazabilidad desde el lote.</div>
+          <div class="m-txt" style="font-size:13.5px" data-i18n="about_c2"><strong style="color:var(--neon)">2. Empaque:</strong> Diseño higiénico, registro ICA y control microbiológico.</div>
+          <div class="m-txt" style="font-size:13.5px" data-i18n="about_c3"><strong style="color:var(--gold)">3. Destino:</strong> Cumplimiento GFSI, FDA (PCQI) y reporte ambiental RUA.</div>
+        </div>
+      </div>
+
+      <div class="srv-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(230px, 100%), 1fr))">
+        <div class="srv-card" style="text-align:center;padding:22px">
+          <div>
+            <div class="srv-ico" style="margin:0 auto 10px"><i class="fa-solid fa-handshake"></i></div>
+            <h3 style="font-size:16px" data-i18n="pil_1_t">Certificaciones Agroalimentarias</h3>
+            <p style="font-size:13px;margin:0" data-i18n="pil_1_d">GLOBALG.A.P., PRIMUS GFS, FSSC 22000, FDA y SMETA.</p>
+          </div>
+        </div>
+        <div class="srv-card" style="text-align:center;padding:22px">
+          <div>
+            <div class="srv-ico" style="margin:0 auto 10px"><i class="fa-solid fa-seedling"></i></div>
+            <h3 style="font-size:16px" data-i18n="pil_2_t">Asesoría Agrícola</h3>
+            <p style="font-size:13px;margin:0" data-i18n="pil_2_d">Sanidad de cultivo, registro ICA, control LMR y RUA.</p>
+          </div>
+        </div>
+        <div class="srv-card" style="text-align:center;padding:22px">
+          <div>
+            <div class="srv-ico" style="margin:0 auto 10px"><i class="fa-solid fa-book-open-reader"></i></div>
+            <h3 style="font-size:16px" data-i18n="pil_3_t">Formación y Capacitación</h3>
+            <p style="font-size:13px;margin:0" data-i18n="pil_3_d">Manipulación de alimentos y auditores internos ISO 19011.</p>
+          </div>
+        </div>
+        <div class="srv-card" style="text-align:center;padding:22px">
+          <div>
+            <div class="srv-ico" style="margin:0 auto 10px"><i class="fa-solid fa-gears"></i></div>
+            <h3 style="font-size:16px" data-i18n="pil_4_t">Gerencia y Montaje</h3>
+            <p style="font-size:13px;margin:0" data-i18n="pil_4_d">Flujos sanitarios en planta y captura digital de datos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01. ESTÁNDARES Y RUA -->
+  <section id="normas" class="blk reveal-sec">
+    <div class="w">
+      <div class="sec-hd">
+        <span class="sec-tag" data-i18n="sec1_tag">01 • ESTÁNDARES Y REGULACIÓN</span>
+        <h2 data-i18n="sec1_title">Normas que Implementamos y Auditamos</h2>
+        <p data-i18n="sec1_sub">Selecciona un eslabón operativo para ver los estándares cubiertos.</p>
+      </div>
+
+      <div class="tabs" id="normTabs">
+        <button type="button" class="tab active" data-k="finca"><i class="fa-solid fa-seedling"></i><span data-i18n="tab_finca">Fincas</span></button>
+        <button type="button" class="tab" data-k="planta"><i class="fa-solid fa-industry"></i><span data-i18n="tab_planta">Empacadoras</span></button>
+        <button type="button" class="tab" data-k="fda"><i class="fa-solid fa-shield-halved"></i><span data-i18n="tab_fda">FDA (EE. UU.)</span></button>
+        <button type="button" class="tab" data-k="social"><i class="fa-solid fa-people-group"></i><span data-i18n="tab_social">Social</span></button>
+        <button type="button" class="tab" data-k="ambiental"><i class="fa-solid fa-earth-americas"></i><span data-i18n="tab_amb">Ambiental y RUA</span></button>
+      </div>
+
+      <div class="tab-panel" id="normPanel"></div>
+    </div>
+  </section>
+
+  <!-- 02. PORTAFOLIO DE SERVICIOS + FILTROS RÁPIDOS -->
+  <section id="servicios" class="blk reveal-sec">
+    <div class="w">
+      <div class="sec-hd">
+        <span class="sec-tag" data-i18n="sec2_tag">02 • PORTAFOLIO DE SOLUCIONES</span>
+        <h2 data-i18n="sec2_title">Líneas de Servicio Especializadas</h2>
+        <p data-i18n="sec2_sub">Filtra por necesidad o explora los entregables incluidos en cada solución.</p>
+      </div>
+
+      <div class="flt-bar" id="srvFilters">
+        <button type="button" class="flt-pill active" data-f="all" data-i18n="flt_all">Todos (7)</button>
+        <button type="button" class="flt-pill" data-f="auditoria" data-i18n="flt_aud">Auditoría y FDA</button>
+        <button type="button" class="flt-pill" data-f="campo" data-i18n="flt_imp">Implementación y RUA</button>
+        <button type="button" class="flt-pill" data-f="digital" data-i18n="flt_dig">Trazabilidad Digital y Formación</button>
+      </div>
+
+      <div class="srv-grid" id="servicesGrid"></div>
+
+      <div style="margin-top:32px;display:grid;gap:14px">
+        <details class="dir-panel">
+          <summary>
+            <span><i class="fa-solid fa-gauge-high" style="color:var(--gold);margin-right:8px"></i><span data-i18n="diag_acc">Autodiagnóstico Express de Preparación (30 segundos)</span></span>
+            <span class="mono" style="font-size:12px;color:var(--neon)">[+]</span>
+          </summary>
+          <div class="diag-box" style="margin-top:16px;padding:20px">
+            <div>
+              <p style="font-size:13.5px;color:var(--mute)" data-i18n="diag_hint">Marca los controles que ya tienes vigentes:</p>
+              <div class="diag-q">
+                <label><input type="checkbox" class="dq" checked> <span data-i18n="dq_1">Análisis de agua vigente (&lt; 1 año)</span></label>
+                <label><input type="checkbox" class="dq" checked> <span data-i18n="dq_2">Registro de aplicaciones y carencias (LMR) al día</span></label>
+                <label><input type="checkbox" class="dq"> <span data-i18n="dq_3">Plan de Inocuidad FSMA / PCQI firmado</span></label>
+                <label><input type="checkbox" class="dq"> <span data-i18n="dq_4">Básculas y termómetros calibrados ONAC</span></label>
+                <label><input type="checkbox" class="dq"> <span data-i18n="dq_5">Reporte RUA / PMA y manejo de envases al día</span></label>
+              </div>
+            </div>
+            <div class="diag-res" style="text-align:center">
+              <div class="m-cap mono" style="font-size:11px;color:var(--neon)" data-i18n="diag_est">PREPARACIÓN ESTIMADA</div>
+              <div id="diagPct" class="disp" style="font-size:40px;font-weight:800;color:var(--gold);margin-top:4px">40%</div>
+              <div class="meter-track"><div id="diagBar" class="meter-fill"></div></div>
+              <p id="diagMsg" style="font-size:13px;margin-bottom:14px">Brecha media. Recomendamos Implementación + Pre-Auditoría.</p>
+              <button type="button" class="btn" style="width:100%" onclick="applyDiagToConfig()" data-i18n="diag_btn">Pasar al Configurador</button>
+            </div>
+          </div>
+        </details>
+
+        <details class="dir-panel">
+          <summary>
+            <span><i class="fa-solid fa-chart-line" style="color:var(--gold);margin-right:8px"></i><span data-i18n="roi_acc">Simulador Financiero (ROI) y Cronograma de Certificación</span></span>
+            <span class="mono" style="font-size:12px;color:var(--neon)">[+]</span>
+          </summary>
+          <div style="margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px, 100%), 1fr));gap:18px">
+            <div class="diag-res">
+              <strong style="font-size:15px;display:block;margin-bottom:6px" data-i18n="roi_t">Riesgo por Rechazo de Contenedor</strong>
+              <div class="m-txt m-wrap" style="display:flex;justify-content:space-between;font-size:13px;margin:10px 0 6px">
+                <span data-i18n="roi_val">Valor despacho:</span>
+                <strong id="contValTxt" style="color:var(--gold)">USD $24,000</strong>
+              </div>
+              <input type="range" id="contValRange" min="10000" max="60000" step="2000" value="24000" style="width:100%;accent-color:var(--gold)">
+              <div class="m-txt m-wrap" style="display:flex;justify-content:space-between;margin-top:14px;font-size:13.5px">
+                <span><span data-i18n="roi_loss_lbl">Pérdida estimada:</span> <strong id="roiLoss" style="color:#E05252">USD $31,200</strong></span>
+                <span><span data-i18n="roi_cov_lbl">Cobertura:</span> <strong id="roiRatio" style="color:var(--neon)">18.6x</strong></span>
+              </div>
+            </div>
+            <div class="diag-res">
+              <div class="m-wrap" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
+                <strong class="m-grow" style="font-size:15px" data-i18n="gantt_t">Hoja de Ruta Estimada</strong>
+                <select id="roadmapSel" class="inp" style="min-width:150px;padding:6px 10px;font-size:12px;font-family:'Plus Jakarta Sans',sans-serif">
+                  <option value="ggap">GLOBALG.A.P. v6</option>
+                  <option value="primus">PRIMUS GFS v3.2</option>
+                  <option value="pcqi" data-i18n="road_pcqi">Plan PCQI (FDA)</option>
+                  <option value="rua" data-i18n="road_rua">Reporte RUA</option>
+                </select>
+              </div>
+              <div class="m-txt" id="ganttSteps" style="display:grid;gap:7px;font-size:12.5px"></div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. WEBINARS Y VIDEOS -->
+  <section id="webinars" class="blk reveal-sec">
+    <div class="w">
+      <div class="sec-hd">
+        <span class="sec-tag" data-i18n="sec3_tag">03 • ACADEMIA BIOCERT</span>
+        <h2 data-i18n="sec3_title">Webinars y Cápsulas Técnicas</h2>
+        <p data-i18n="sec3_sub">Actualización práctica sobre auditorías, FDA PCQI y gestión ambiental.</p>
+      </div>
+
+      <div class="vid-grid" id="videosGrid"></div>
+    </div>
+  </section>
+
+  <!-- 03.5. PUBLICACIÓN OFICIAL / LIBRO -->
+  <section id="libro" class="blk reveal-sec">
+    <div class="w">
+      <div class="diag-box">
+        <div>
+          <span class="sec-tag" data-i18n="book_tag">PUBLICACIÓN TÉCNICA • COLECCIÓN BIOCERT</span>
+          <h2 style="font-size:clamp(24px,3vw,32px);font-weight:800;margin-bottom:8px" data-i18n="book_title">Manual Táctico del Implementador</h2>
+          <p style="font-size:15px;color:var(--gold);font-weight:700;margin-bottom:12px" data-i18n="book_sub">
+            “De la carpeta perfecta a la operación real: guía técnica, financiera y humana para implementar sistemas de gestión que realmente funcionan.”
+          </p>
+          <p style="font-size:14px;color:var(--mute);margin-bottom:16px" data-i18n="book_desc">
+            Escrito por <strong>Jhoybert David Valencia Morales</strong>. Una guía práctica de campo y planta para eliminar la burocracia documental, estructurar trazabilidad real y superar auditorías (GLOBALG.A.P., PRIMUS GFS, FSSC 22000, SMETA y FDA).
+          </p>
+          <div class="crop-tags" style="margin-bottom:18px">
+            <span><i class="fa-solid fa-book"></i><span data-i18n="book_b1">12 Capítulos Prácticos</span></span>
+            <span><i class="fa-solid fa-dumbbell"></i><span data-i18n="book_b2">+25 Ejercicios Aplicados</span></span>
+            <span><i class="fa-solid fa-shield-check"></i>GLOBALG.A.P. • SMETA • FSSC • BPA</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px">
+            <a href="https://wa.me/573202195973?text=Hola%20David%2C%20me%20interesa%20adquirir%20o%20conocer%20m%C3%A1s%20sobre%20tu%20libro%20Manual%20T%C3%A1ctico%20del%20Implementador." target="_blank" rel="noopener" class="btn">
+              <i class="fa-brands fa-whatsapp"></i> <span data-i18n="book_cta">Solicitar Ejemplar / Pack Corporativo</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="diag-res" style="display:grid;gap:10px">
+          <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:8px">
+            <span class="m-cap mono" style="font-size:11px;color:var(--neon)" data-i18n="book_toc">TEMARIO DESTACADO (12 CAPÍTULOS)</span>
+            <span class="srv-code">BIOCERT</span>
+          </div>
+          <div class="m-txt" style="display:grid;gap:8px;font-size:13px">
+            <div data-i18n="book_c1"><strong style="color:var(--gold)">01–03:</strong> El mito de la carpeta perfecta, liderazgo de trinchera y producción limpia.</div>
+            <div data-i18n="book_c2"><strong style="color:var(--gold)">04–06:</strong> Gestión de riesgos (Food Defense/VACCP), conciencia social y método de dato único.</div>
+            <div data-i18n="book_c3"><strong style="color:var(--gold)">07–09:</strong> Trazabilidad real (ADN del lote), psicología de auditoría y escalamiento multisitio.</div>
+            <div data-i18n="book_c4"><strong style="color:var(--gold)">10–12:</strong> Gestión de proveedores, cultura de inocuidad y comunicación estratégica en planta.</div>
+          </div>
+          <details style="margin-top:4px">
+            <summary class="m-txt m-tap" style="cursor:pointer;font-size:12.5px;font-weight:700;color:var(--neon);list-style:none">
+              <i class="fa-solid fa-list-ol" style="margin-right:6px"></i><span data-i18n="book_idx">Ver índice completo de los 12 capítulos ▾</span>
+            </summary>
+            <ol class="m-txt" style="margin-top:8px;padding-left:18px;font-size:12px;color:var(--mute);display:grid;gap:4px">
+              <li data-i18n="idx_1">El Mito de la Carpeta Perfecta vs. La Realidad Operativa</li>
+              <li data-i18n="idx_2">El Perfil del Líder de Trinchera</li>
+              <li data-i18n="idx_3">La Columna Vertebral: Producción Limpia y Operación Segura</li>
+              <li data-i18n="idx_4">Gestión de Riesgos y Controles: Protección sin Parálisis</li>
+              <li data-i18n="idx_5">La Conciencia Social: Bienestar que Produce</li>
+              <li data-i18n="idx_6">El Método de Integración Total: Menos Papeles, Más Control</li>
+              <li data-i18n="idx_7">Trazabilidad Real: El Rastro que Salva Negocios</li>
+              <li data-i18n="idx_8">La Auditoría como Herramienta de Negocios</li>
+              <li data-i18n="idx_9">Escalando el Sistema: De una Finca a una Empresa</li>
+              <li data-i18n="idx_10">Gestión de Proveedores: Tu Primera Línea de Defensa</li>
+              <li data-i18n="idx_11">Construyendo Cultura de Inocuidad desde Cero</li>
+              <li data-i18n="idx_12">Comunicación Estratégica de la Inocuidad</li>
+            </ol>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. VALIDADOR DE CERTIFICADOS + DIRECTORIO ALIADOS -->
+  <section id="validador" class="blk reveal-sec">
+    <div class="w">
+      <div class="val-box">
+        <div>
+          <span class="sec-tag" data-i18n="sec4_tag">04 • VERIFICACIÓN EN LÍNEA</span>
+          <h2 style="font-size:24px;margin-bottom:6px" data-i18n="sec4_title">Validador de Certificados</h2>
+          <p style="font-size:14px;color:var(--mute)" data-i18n="sec4_sub">Verifica la autenticidad de constancias emitidas por BIOCERT AGROASESORES.</p>
+          <div class="val-form">
+            <input type="text" id="certCodeInput" class="inp" placeholder="Ej: BIO-2026-001">
+            <button type="button" id="validateBtn" class="btn" data-i18n="val_btn">Verificar</button>
+          </div>
+          <div class="m-txt" style="margin-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--mute)">
+            <span data-i18n="val_demo_lbl">Prueba rápida:</span>
+            <button type="button" class="srv-code" style="border:1px solid var(--border-hi);cursor:pointer" onclick="quickCertTest('BIO-2026-001')">BIO-2026-001</button>
+            <button type="button" class="srv-code" style="border:1px solid var(--border-hi);cursor:pointer" onclick="quickCertTest('BIO-2026-002')">BIO-2026-002</button>
+          </div>
+        </div>
+        <div class="val-result" id="valResult">
+          <div class="m-txt" style="font-size:13.5px;color:var(--mute)">
+            <i class="fa-solid fa-qrcode" style="color:var(--gold);margin-right:6px"></i>
+            <span data-i18n="val_hint">Ingresa el código impreso en el certificado para validar su registro.</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:18px">
+        <details class="dir-panel">
+          <summary>
+            <span><i class="fa-solid fa-handshake" style="color:var(--gold);margin-right:8px"></i><span data-i18n="dir_acc">Directorio de Laboratorios y Proveedores Validados (Urabá / Antioquia)</span></span>
+            <span class="mono" style="font-size:12px;color:var(--neon)">[+]</span>
+          </summary>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px, 100%), 1fr));gap:12px;margin-top:14px;font-size:13px">
+            <div class="std-item"><h4>Aguas CORPOURABÁ</h4><p data-i18n="dir_1_d">Apartadó • Acreditado IDEAM. Análisis de aguas sin fletes externos.</p></div>
+            <div class="std-item"><h4>Aoxlab S.A.S.</h4><p data-i18n="dir_2_d">ONAC ISO/IEC 17025 • Microbiología, superficies y residualidad LMR.</p></div>
+            <div class="std-item"><h4 data-i18n="dir_3_t">Metrología ONAC</h4><p data-i18n="dir_3_d">Calibración certificada de básculas, termómetros y termohigrómetros.</p></div>
+            <div class="std-item"><h4 data-i18n="dir_4_t">Señalética y POES</h4><p data-i18n="dir_4_d">Avisos BPM/SST en PVC y desinfectantes grado alimentario con HDS.</p></div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. CONFIGURADOR + MAPA GPS -->
+  <section id="configurador" class="blk reveal-sec">
+    <div class="w">
+      <div class="sec-hd">
+        <span class="sec-tag" data-i18n="sec5_tag">05 • COTIZADOR DE ALCANCE</span>
+        <h2 data-i18n="sec5_title">Configurador Técnico + Mapa GPS</h2>
+        <p data-i18n="sec5_sub">Selecciona tu operación, servicios y ubicación en el mapa para enviar tu solicitud por WhatsApp.</p>
+      </div>
+
+      <div class="cfg-wrap">
+        <div class="cfg-panel">
+          <div>
+            <span class="lbl" data-i18n="cfg_1">1. Tipo de Operación</span>
+            <div class="opt-grid" id="opGroup">
+              <button type="button" class="opt-btn active" data-op="Finca Productora" data-i18n="op_1">Finca Productora</button>
+              <button type="button" class="opt-btn" data-op="Planta Empacadora" data-i18n="op_2">Planta Empacadora</button>
+              <button type="button" class="opt-btn" data-op="Agroindustria / Extractora" data-i18n="op_3">Agroindustria / Extractora</button>
+              <button type="button" class="opt-btn" data-op="Comercializadora (Opción 2)" data-i18n="op_4">Comercializadora (Opción 2)</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="lbl" data-i18n="cfg_2">2. Servicios Requeridos</span>
+            <div class="chk-grid" id="cfgChecks"></div>
+          </div>
+
+          <div class="m-stack" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div>
+              <span class="lbl"><span data-i18n="cfg_3">3. Sitios:</span> <strong id="sitesTxt" style="color:var(--gold)">1 sitio</strong></span>
+              <input type="range" id="sitesRange" min="1" max="30" value="1" style="width:100%;accent-color:var(--forest)">
+            </div>
+            <div>
+              <span class="lbl" data-i18n="cfg_4">4. Nivel de Riesgo</span>
+              <select id="riskSel" class="inp" style="width:100%;padding:9px 11px;font-family:'Plus Jakarta Sans',sans-serif">
+                <option value="Bajo Riesgo" data-i18n="risk_1">Bajo (Mantenimiento)</option>
+                <option value="Medio Riesgo" selected data-i18n="risk_2">Medio (Auditoría próxima)</option>
+                <option value="Alto Riesgo" data-i18n="risk_3">Alto (Desde cero)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:6px">
+              <span class="lbl" style="margin:0" data-i18n="cfg_5">5. Ubicación GPS (Clic en el mapa)</span>
+              <button type="button" id="geoBtn" class="btn g" style="padding:6px 10px;font-size:11px">
+                <i class="fa-solid fa-location-crosshairs"></i> <span data-i18n="cfg_gps">Mi GPS</span>
+              </button>
+            </div>
+            <div id="gpsMap"></div>
+            <div class="m-cap mono" style="font-size:11px;color:var(--mute);margin-top:6px" id="coordReadout">
+              7.8831, -76.6258 (Apartadó, Urabá)
+            </div>
+          </div>
+
+          <div class="m-stack" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <input type="text" id="cmpName" class="inp" placeholder="Empresa / Finca (Opcional)" style="font-family:'Plus Jakarta Sans',sans-serif">
+            <input type="text" id="cntName" class="inp" placeholder="Nombre y Cargo (Opcional)" style="font-family:'Plus Jakarta Sans',sans-serif">
+          </div>
+        </div>
+
+        <div class="sum-card">
+          <span class="sec-tag" style="margin-bottom:6px" data-i18n="sum_tag">RESUMEN DE ALCANCE</span>
+          <h3 style="font-size:19px;margin-bottom:12px" data-i18n="sum_title">Ficha Técnica</h3>
+          <div class="sum-row"><span data-i18n="sum_op">Operación:</span><strong id="sOp">Finca Productora</strong></div>
+          <div class="sum-row"><span data-i18n="sum_sr">Sitios / Riesgo:</span><strong id="sSR">1 sitio • Medio Riesgo</strong></div>
+          <div class="sum-row"><span data-i18n="sum_gps">Coordenadas:</span><strong id="sGps" class="m-cap mono" style="font-size:11.5px">7.8831, -76.6258</strong></div>
+          <div class="sum-row"><span data-i18n="sum_cov">Cobertura:</span><strong id="sDist" style="color:var(--neon)">0 km (Local Urabá)</strong></div>
+
+          <div style="margin-top:14px">
+            <span class="lbl" data-i18n="sum_srvs">Servicios Incluidos:</span>
+            <ul class="m-txt" id="sList" style="list-style:none;display:grid;gap:6px;font-size:13px"></ul>
+          </div>
+
+          <div style="margin-top:16px;display:grid;gap:8px" class="no-print">
+            <a id="waSendBtn" href="#" target="_blank" rel="noopener" class="btn" style="width:100%">
+              <i class="fa-brands fa-whatsapp" style="font-size:17px"></i> <span data-i18n="sum_wa">Enviar por WhatsApp</span>
+            </a>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+              <button type="button" id="copyBtn" class="btn g" style="padding:10px;font-size:12px" data-i18n="sum_copy">Copiar</button>
+              <button type="button" onclick="window.print()" class="btn g" style="padding:10px;font-size:12px" data-i18n="sum_pdf">Exportar PDF</button>
+            </div>
+          </div>
+          <div class="m-txt" id="copyOk" style="display:none;text-align:center;font-size:12px;color:var(--neon);font-weight:700;margin-top:8px" data-i18n="copy_ok">
+            ¡Ficha copiada!
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06. DIRECCIÓN TÉCNICA, CASOS Y FAQ -->
+  <section id="liderazgo" class="blk reveal-sec">
+    <div class="w">
+      <div class="diag-box" style="margin-bottom:26px">
+        <div>
+          <span class="srv-code" style="background:var(--gold);color:#FFFFFF;margin-bottom:8px;display:inline-block" data-i18n="lead_badge">CEO &amp; CONSULTOR LÍDER</span>
+          <h3 style="font-size:23px;margin-bottom:6px">Jhoybert David Valencia Morales</h3>
+          <p style="font-size:14.5px;color:var(--neon);font-weight:700;margin-bottom:10px" data-i18n="lead_role">
+            Biólogo y Microbiólogo • Individuo Calificado PCQI • Maestrando en Gerencia de Proyectos
+          </p>
+          <p style="font-size:14px;color:var(--mute);margin-bottom:14px" data-i18n="lead_bio">
+            +7 años liderando certificaciones internacionales, auditorías ISO 19011, planes FDA PCQI y gestión ambiental RUA en cítricos, banano, palma, coco y aguacate.
+          </p>
+          <div class="crop-tags">
+            <span><i class="fa-solid fa-certificate"></i>PCQI (21 CFR 117)</span>
+            <span><i class="fa-solid fa-clipboard-check"></i><b class="txt" data-i18n="aud_iso">Auditor ISO 19011</b></span>
+            <span><i class="fa-solid fa-location-dot"></i>Apartadó, Urabá</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px">
+            <a href="https://www.linkedin.com/in/biocert-agroasesores-b430573a7/" target="_blank" rel="noopener" class="btn g" style="padding:9px 14px;font-size:12px">
+              <i class="fa-brands fa-linkedin" style="font-size:15px;color:#0A66C2"></i> <span data-i18n="li_off">LinkedIn Oficial</span>
+            </a>
+            <a href="https://www.instagram.com/p/DdHMYy3gKJj/" target="_blank" rel="noopener" class="btn g" style="padding:9px 14px;font-size:12px">
+              <i class="fa-brands fa-instagram" style="font-size:15px;color:#E1306C"></i> <span>Instagram</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="diag-res">
+          <div class="m-cap mono" style="font-size:11px;color:var(--neon);margin-bottom:4px" data-i18n="phi_tag">HERRAMIENTA RÁPIDA DE CAMPO</div>
+          <h4 style="font-size:16px;margin-bottom:8px" data-i18n="phi_title">Calculadora de Carencia (PHI / LMR)</h4>
+          <div class="m-stack" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+            <div>
+              <label class="m-txt" style="font-size:11px;color:var(--mute);display:block;margin-bottom:3px" data-i18n="phi_app">Aplicación:</label>
+              <input type="date" id="phiDate" class="inp" style="width:100%;padding:8px;font-size:12px;min-width:0">
+            </div>
+            <div>
+              <label class="m-txt" style="font-size:11px;color:var(--mute);display:block;margin-bottom:3px" data-i18n="phi_days">Días PHI:</label>
+              <input type="number" id="phiDays" class="inp" value="14" min="0" max="120" style="width:100%;padding:8px;font-size:12px;min-width:0">
+            </div>
+          </div>
+          <div style="background:rgba(122,214,79,0.10);border:1px solid var(--border-hi);border-radius:12px;padding:10px">
+            <div class="m-cap" style="font-size:10.5px;color:var(--mute)" data-i18n="phi_safe">COSECHA SEGURA DESDE:</div>
+            <strong id="phiResult" class="m-txt disp" style="font-size:14.5px;color:var(--gold)">--/--/----</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- CASOS DE ÉXITO COMPACTOS -->
+      <div class="srv-grid">
+        <div class="case-card">
+          <div>
+            <span class="srv-code" data-i18n="c1_tag">CASO • EMPACADORA</span>
+            <h3 style="font-size:16.5px;margin:8px 0 6px" data-i18n="c1_t">Lima Tahití a EE. UU. y Europa</h3>
+            <p style="font-size:13.5px;color:var(--mute);margin-bottom:10px" data-i18n="c1_d">PRIMUS GFS v3.2, GLOBALG.A.P. CoC y validación oficial Plan PCQI.</p>
+          </div>
+          <div class="m-cap mono" style="font-size:11.5px;color:var(--neon)" data-i18n="c1_m">98.4% Cumplimiento Oficial</div>
+        </div>
+        <div class="case-card">
+          <div>
+            <span class="srv-code" data-i18n="c2_tag">CASO • OPCIÓN 2</span>
+            <h3 style="font-size:16.5px;margin:8px 0 6px" data-i18n="c2_t">Red de Productores en Urabá</h3>
+            <p style="font-size:13.5px;color:var(--mute);margin-bottom:10px" data-i18n="c2_d">Auditorías internas ISO 19011 en +18 fincas aliadas de banano y frutales.</p>
+          </div>
+          <div class="m-cap mono" style="font-size:11.5px;color:var(--neon)" data-i18n="c2_m">100% Fincas Habilitadas</div>
+        </div>
+        <div class="case-card">
+          <div>
+            <span class="srv-code" data-i18n="c3_tag">CASO • AMBIENTAL RUA</span>
+            <h3 style="font-size:16.5px;margin:8px 0 6px" data-i18n="c3_t">Planta y Núcleo Agrícola</h3>
+            <p style="font-size:13.5px;color:var(--mute);margin-bottom:10px" data-i18n="c3_d">Balances hídricos, RESPEL y radicación oportuna del RUA ante IDEAM.</p>
+          </div>
+          <div class="m-cap mono" style="font-size:11.5px;color:var(--neon)" data-i18n="c3_m">Cero Sanciones Ambientales</div>
+        </div>
+      </div>
+
+      <!-- PREGUNTAS FRECUENTES PLEGABLES -->
+      <div style="margin-top:28px;display:grid;gap:10px">
+        <details class="dir-panel">
+          <summary>
+            <span><i class="fa-solid fa-circle-question" style="color:var(--gold);margin-right:8px"></i><span data-i18n="faq_t">Preguntas Frecuentes sobre Auditorías, PCQI y RUA</span></span>
+            <span class="mono" style="font-size:12px;color:var(--neon)">[+]</span>
+          </summary>
+          <div style="margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px, 100%), 1fr));gap:12px;font-size:13.5px">
+            <div class="std-item">
+              <h4 data-i18n="fq_1_q">¿Atienden fuera de Urabá?</h4>
+              <p data-i18n="fq_1_a">Sí. Operamos desde Apartadó con atención inmediata en Urabá y desplazamientos a Córdoba, Antioquia, Eje Cafetero y Valle del Cauca.</p>
+            </div>
+            <div class="std-item">
+              <h4 data-i18n="fq_2_q">¿Qué incluye la firma PCQI?</h4>
+              <p data-i18n="fq_2_a">Revisión técnica del análisis de peligros, controles preventivos, validación y firma oficial conforme a FDA 21 CFR Parte 117.</p>
+            </div>
+            <div class="std-item">
+              <h4 data-i18n="fq_3_q">¿Cómo funciona la toma de datos en planta?</h4>
+              <p data-i18n="fq_3_a">Diseñamos formularios digitales a la medida de tu línea para registrar POES, PCC y balance de masas sin papeleo duplicado.</p>
+            </div>
+            <div class="std-item">
+              <h4 data-i18n="fq_4_q">¿Cuánto tarda preparar una auditoría?</h4>
+              <p data-i18n="fq_4_a">Una pre-auditoría toma 1–3 días según sitios; una implementación completa suele tomar entre 6 y 10 semanas.</p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- BANNER FINAL DE CIERRE EJECUTIVO -->
+  <section id="cierre-cta" class="blk reveal-sec" style="padding:56px 0">
+    <div class="w">
+      <!-- Radar de Plazos Regulatorios -->
+      <div class="sec-hd" style="margin-bottom:22px">
+        <span class="sec-tag" data-i18n="radar_tag">RADAR REGULATORIO • COLOMBIA &amp; EE. UU.</span>
+        <h2 style="font-size:clamp(22px,2.8vw,30px)" data-i18n="radar_title">Plazos Clave para tu Operación</h2>
+        <p style="font-size:14.5px" data-i18n="radar_sub">Anticipa tus renovaciones y evita bloqueos de exportación o sanciones ambientales.</p>
+      </div>
+      <div class="srv-grid" style="margin-bottom:28px">
+        <div class="radar-card">
+          <div>
+            <span class="srv-code" style="margin-bottom:8px;display:inline-block" data-i18n="r1_tag">IDEAM • ENE – MAR</span>
+            <h3 style="font-size:16.5px;margin-bottom:6px" data-i18n="r1_t">Reporte RUA Anual</h3>
+            <p style="font-size:13.5px;color:var(--mute);margin-bottom:10px" data-i18n="r1_d">Consolida balances hídricos, energía y RESPEL antes del cierre de la ventana nacional.</p>
+          </div>
+          <a href="https://wa.me/573202195973?text=Hola%20David%2C%20necesito%20apoyo%20con%20el%20Reporte%20RUA%20ante%20IDEAM." target="_blank" rel="noopener" class="m-txt m-tap mono" style="font-size:12px;color:var(--neon);font-weight:700" data-i18n="r1_cta">Agendar revisión RUA →</a>
+        </div>
+        <div class="radar-card">
+          <div>
+            <span class="srv-code" style="margin-bottom:8px;display:inline-block" data-i18n="r2_tag">ICA • RES. 0824</span>
+            <h3 style="font-size:16.5px;margin-bottom:6px" data-i18n="r2_t">Predio Exportador y LMR</h3>
+            <p style="font-size:13.5px;color:var(--mute);margin-bottom:10px" data-i18n="r2_d">Vigencia de registro fitosanitario, análisis de agua y cumplimiento de carencias PHI.</p>
+          </div>
+          <a href="https://wa.me/573202195973?text=Hola%20David%2C%20necesito%20asesor%C3%ADa%20sobre%20registro%20ICA%20y%20auditor%C3%ADa%20de%20finca." target="_blank" rel="noopener" class="m-txt m-tap mono" style="font-size:12px;color:var(--neon);font-weight:700" data-i18n="r2_cta">Verificar vigencia ICA →</a>
+        </div>
+        <div class="radar-card">
+          <div>
+            <span class="srv-code" style="margin-bottom:8px;display:inline-block" data-i18n="r3_tag">FDA • 21 CFR 117</span>
+            <h3 style="font-size:16.5px;margin-bottom:6px" data-i18n="r3_t">Revalidación Plan PCQI</h3>
+            <p style="font-size:13.5px;color:var(--mute);margin-bottom:10px" data-i18n="r3_d">Reanálisis del plan de inocuidad al menos cada 3 años, o antes si hay cambios o nuevos peligros.</p>
+          </div>
+          <a href="https://wa.me/573202195973?text=Hola%20David%2C%20requiero%20revisi%C3%B3n%20y%20firma%20PCQI%20para%20nuestro%20plan%20FDA." target="_blank" rel="noopener" class="m-txt m-tap mono" style="font-size:12px;color:var(--neon);font-weight:700" data-i18n="r3_cta">Solicitar firma PCQI →</a>
+        </div>
+      </div>
+
+      <div class="cta-banner">
+        <div style="max-width:620px">
+          <span class="sec-tag" style="margin-bottom:8px" data-i18n="cta_tag">PRÓXIMO CICLO DE AUDITORÍA</span>
+          <h2 style="font-size:clamp(22px,2.8vw,30px);font-weight:800;margin-bottom:8px" data-i18n="cta_title">¿Listo para blindar tu finca o empacadora?</h2>
+          <p style="font-size:14.5px;color:var(--mute)" data-i18n="cta_sub">Agenda una conversación técnica de 15 minutos para revisar tus fechas de auditoría, plan PCQI o reporte RUA.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">
+            <a href="https://wa.me/573202195973?text=Hola%20David%2C%20quiero%20hablar%20sobre%20Auditor%C3%ADa%20Interna%20ISO%2019011." target="_blank" rel="noopener" class="srv-code" style="border:1px solid var(--border-hi)" data-i18n="q_aud">Auditoría</a>
+            <a href="https://wa.me/573202195973?text=Hola%20David%2C%20quiero%20hablar%20sobre%20Plan%20PCQI%20(FDA)." target="_blank" rel="noopener" class="srv-code" style="border:1px solid var(--border-hi)" data-i18n="q_pcqi">Plan PCQI</a>
+            <a href="https://wa.me/573202195973?text=Hola%20David%2C%20quiero%20hablar%20sobre%20Reporte%20RUA%20(IDEAM)." target="_blank" rel="noopener" class="srv-code" style="border:1px solid var(--border-hi)" data-i18n="q_rua">Reporte RUA</a>
+            <a href="https://wa.me/573202195973?text=Hola%20David%2C%20quiero%20hablar%20sobre%20Trazabilidad%20Digital%20en%20planta." target="_blank" rel="noopener" class="srv-code" style="border:1px solid var(--border-hi)" data-i18n="q_dig">Trazabilidad Digital</a>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <a href="https://wa.me/573202195973?text=Hola%20David%2C%20quisiera%20agendar%20una%20conversaci%C3%B3n%20t%C3%A9cnica%20de%2015%20minutos%20sobre%20nuestra%20operaci%C3%B3n." target="_blank" rel="noopener" class="btn">
+            <i class="fa-brands fa-whatsapp" style="font-size:17px"></i> <span data-i18n="cta_btn1">Agendar Conversación Técnica</span>
+          </a>
+          <a href="#configurador" class="btn g" data-i18n="cta_btn2">Armar Ficha de Alcance</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="w">
+      <div>
+        <strong style="color:#fff;font-family:'Montserrat',sans-serif;font-size:15px">BIOCERT AGROASESORES</strong>
+        <div style="color:var(--gold);font-weight:700;margin-top:2px" data-i18n="hero_slogan">Cultivando Certificaciones, Cosechando Confianza.</div>
+        <div style="display:flex;align-items:center;gap:12px;margin-top:10px">
+          <a class="m-txt m-tap" href="https://www.linkedin.com/in/biocert-agroasesores-b430573a7/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:600;font-size:12.5px">
+            <i class="fa-brands fa-linkedin" style="font-size:16px;color:var(--neon)"></i> LinkedIn
+          </a>
+          <span style="opacity:.4">•</span>
+          <a class="m-txt m-tap" href="https://www.instagram.com/p/DdHMYy3gKJj/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:600;font-size:12.5px">
+            <i class="fa-brands fa-instagram" style="font-size:16px;color:var(--gold)"></i> Instagram
+          </a>
+        </div>
+      </div>
+      <div class="m-left" style="text-align:right">
+        <div style="color:#fff;font-weight:700">WhatsApp: +57 320 219 5973</div>
+        <div>biocertagroasesores@biocert.co • Apartadó, Urabá</div>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="top-float" id="backToTopBtn" aria-label="Volver arriba" title="Volver arriba">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <a href="https://wa.me/573202195973?text=Hola%20David%2C%20requiero%20asesor%C3%ADa%20t%C3%A9cnica%20con%20BIOCERT%20AGROASESORES." target="_blank" rel="noopener" class="wa-float">
+    <i class="fa-brands fa-whatsapp" style="font-size:19px"></i>
+    <span>WhatsApp</span>
+  </a>
+
+  <!-- MODAL DETALLE DE ENTREGABLES DE SERVICIO -->
+  <div class="modal-bg" id="srvModal">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px">
+        <span id="srvModalCode" class="srv-code">BIO-01</span>
+        <button type="button" id="closeSrvModal" class="btn g" style="padding:6px 12px">✕</button>
+      </div>
+      <h3 id="srvModalTitle" style="font-size:20px;margin-bottom:8px">Servicio</h3>
+      <p id="srvModalDesc" style="font-size:14px;color:var(--mute);margin-bottom:16px"></p>
+      <div class="diag-res" style="margin-bottom:18px">
+        <div class="m-cap mono" style="font-size:11px;color:var(--neon);margin-bottom:8px" data-i18n="mod_deliv">ENTREGABLES INCLUIDOS</div>
+        <ul class="m-txt" id="srvModalList" style="list-style:none;display:grid;gap:8px;font-size:13.5px"></ul>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:10px">
+        <button type="button" id="srvModalPickBtn" class="btn">
+          <i class="fa-solid fa-plus"></i> <span data-i18n="mod_add">Añadir al Configurador</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL VIDEO -->
+  <div class="modal-bg" id="vidModal">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+        <h3 id="vidModalTitle" style="font-size:17px">Webinar Técnico</h3>
+        <button type="button" id="closeVidModal" class="btn g" style="padding:6px 12px">✕</button>
+      </div>
+      <div id="vidModalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // 0. DICCIONARIO BILINGÜE ES / EN
+    let currentLang = 'es';
+    const i18nDict = {
+      en: {
+        sys_left: 'BIOCERT AGROASESORES • APARTADÓ, URABÁ - COLOMBIA',
+        sys_right: 'NATIONWIDE COVERAGE',
+        nav_about: 'About Us',
+        nav_norms: 'Standards & RUA',
+        nav_services: 'Services',
+        nav_book: 'Book',
+        nav_webinars: 'Webinars',
+        nav_validator: 'Certificates',
+        nav_config: 'Scope Builder',
+        nav_lead: 'Leadership',
+        btn_quote: 'Quote',
+        hero_title: 'Technical compliance & food safety for <span>agro-exporters</span>.',
+        hero_slogan: '“Cultivating Certifications, Harvesting Trust.”',
+        hero_lead: 'Consulting, ISO 19011 internal audits, FDA PCQI validation, and environmental management (RUA) for farms and packinghouses from <strong>Urabá & Córdoba</strong> across Colombia.',
+        hero_cta1: 'Configure Scope & GPS Map',
+        hero_cta2: 'Explore Services',
+        crop_1: 'Tahiti Lime',
+        crop_2: 'Banana & Plantain',
+        crop_3: 'Oil Palm & Coconut',
+        crop_4: 'Hass Avocado',
+        load_logo: 'Upload local logo',
+        node_1: '01. FARM',
+        node_2: '02. PACKHOUSE',
+        node_3: '03. EXPORT',
+        kpi_1: 'Years experience',
+        kpi_2: 'Standards & RUA',
+        kpi_3: 'Field & Plant',
+        seals_title: 'INTERNATIONAL STANDARDS & REGULATORY FRAMEWORKS WE SUPPORT',
+        seal_1: 'IFA v6 & CoC',
+        seal_2: 'Farm & Packing v3.2',
+        seal_3: 'PCQI • 21 CFR 117',
+        seal_4: 'Res. 0824 & 2674',
+        seal_5: 'Ethical & Social Audits',
+        seal_6: 'Environmental Compliance',
+        about_tag: 'ORIGINS • URABÁ & CÓRDOBA TO THE ENTIRE COUNTRY',
+        about_title: 'Who We Are',
+        about_p1: 'Born in <strong style="color:var(--neon)">Urabá and Córdoba</strong> with nationwide reach to strengthen food safety, sustainability, and competitiveness across Colombian agro-exporters.',
+        about_p2: 'We connect the entire chain: from <strong>crop health</strong> and <strong>ICA packhouse registration</strong> to passing strict <strong>GFSI</strong> and <strong>FDA</strong> audits.',
+        about_c1: '<strong style="color:var(--neon)">1. Field:</strong> Plant health, MRL control, and lot traceability.',
+        about_c2: '<strong style="color:var(--neon)">2. Packhouse:</strong> Hygienic design, ICA registration, and microbiological control.',
+        about_c3: '<strong style="color:var(--gold)">3. Destination:</strong> GFSI compliance, FDA (PCQI), and RUA environmental reporting.',
+        pil_1_t: 'Agri-Food Certifications',
+        pil_1_d: 'GLOBALG.A.P., PRIMUS GFS, FSSC 22000, FDA & SMETA.',
+        pil_2_t: 'Agricultural Advisory',
+        pil_2_d: 'Crop health, ICA registration, MRL & RUA compliance.',
+        pil_3_t: 'Training & Capacity Building',
+        pil_3_d: 'Food hygiene handling & ISO 19011 internal auditors.',
+        pil_4_t: 'Project & Plant Setup',
+        pil_4_d: 'Sanitary plant flows & custom digital data capture.',
+        sec1_tag: '01 • STANDARDS & REGULATION',
+        sec1_title: 'Standards We Implement & Audit',
+        sec1_sub: 'Select an operational stage to view covered standards.',
+        tab_finca: 'Farms',
+        tab_planta: 'Packhouses',
+        tab_fda: 'FDA (USA)',
+        tab_social: 'Social',
+        tab_amb: 'Environmental & RUA',
+        sec2_tag: '02 • SOLUTION PORTFOLIO',
+        sec2_title: 'Specialized Service Lines',
+        sec2_sub: 'Filter by operational need or inspect the deliverables included in each solution.',
+        flt_all: 'All (7)',
+        flt_aud: 'Audits & FDA',
+        flt_imp: 'Implementation & RUA',
+        flt_dig: 'Digital Traceability & Training',
+        diag_acc: '30-Second Readiness Self-Assessment',
+        diag_hint: 'Check the controls you currently have in place:',
+        dq_1: 'Valid water quality analysis (< 1 year)',
+        dq_2: 'Up-to-date pesticide application & PHI (MRL) records',
+        dq_3: 'Signed FSMA / PCQI Food Safety Plan',
+        dq_4: 'ONAC-calibrated scales and thermometers',
+        dq_5: 'Up-to-date RUA / PMA & agrochemical container management',
+        diag_est: 'ESTIMATED READINESS',
+        diag_btn: 'Apply to Scope Builder',
+        roi_acc: 'Financial Risk Simulator (ROI) & Certification Roadmap',
+        roi_t: 'Container Rejection Risk',
+        roi_val: 'Shipment value:',
+        roi_loss_lbl: 'Estimated loss:',
+        roi_cov_lbl: 'Protection ratio:',
+        gantt_t: 'Estimated Roadmap',
+        sec3_tag: '03 • BIOCERT ACADEMY',
+        sec3_title: 'Technical Webinars & Briefings',
+        sec3_sub: 'Practical updates on audits, FDA PCQI, and environmental compliance.',
+        book_tag: 'TECHNICAL PUBLICATION • BIOCERT COLLECTION',
+        book_title: 'Tactical Manual of the Implementer',
+        book_sub: '“From the perfect binder to real operations: a technical, financial, and human guide to implementing management systems that truly work.”',
+        book_desc: 'Written by <strong>Jhoybert David Valencia Morales</strong>. A hands-on field and plant guide to eliminate paperwork bureaucracy, build true traceability, and pass audits (GLOBALG.A.P., PRIMUS GFS, FSSC 22000, SMETA & FDA).',
+        book_b1: '12 Practical Chapters',
+        book_b2: '+25 Applied Exercises',
+        book_cta: 'Request Copy / Corporate Pack',
+        book_toc: 'FEATURED SYLLABUS (12 CHAPTERS)',
+        book_c1: '<strong style="color:var(--gold)">01–03:</strong> The perfect binder myth, frontline leadership, and clean production.',
+        book_c2: '<strong style="color:var(--gold)">04–06:</strong> Risk management (Food Defense/VACCP), social compliance, and single-data method.',
+        book_c3: '<strong style="color:var(--gold)">07–09:</strong> Real lot traceability, audit psychology, and multi-site scaling.',
+        book_c4: '<strong style="color:var(--gold)">10–12:</strong> Supplier management, food safety culture, and strategic communication.',
+        book_idx: 'View full 12-chapter index ▾',
+        sec4_tag: '04 • ONLINE VERIFICATION',
+        sec4_title: 'Certificate Validator',
+        sec4_sub: 'Verify the authenticity of certificates issued by BIOCERT AGROASESORES.',
+        val_btn: 'Verify',
+        val_demo_lbl: 'Quick demo:',
+        val_hint: 'Enter the unique code printed on your certificate to verify its record.',
+        dir_acc: 'Directory of Validated Labs & Suppliers (Urabá / Antioquia)',
+        sec5_tag: '05 • SCOPE QUOTER',
+        sec5_title: 'Technical Configurator + GPS Map',
+        sec5_sub: 'Select your operation, services, and map location to send your inquiry via WhatsApp.',
+        cfg_1: '1. Operation Type',
+        op_1: 'Producer Farm',
+        op_2: 'Packhouse Plant',
+        op_3: 'Agro-Industry / Mill',
+        op_4: 'Exporter Group (Option 2)',
+        cfg_2: '2. Required Services',
+        cfg_3: '3. Sites:',
+        cfg_4: '4. Risk Level',
+        cfg_5: '5. GPS Location (Click map)',
+        cfg_gps: 'My GPS',
+        sum_tag: 'SCOPE SUMMARY',
+        sum_title: 'Technical Datasheet',
+        sum_op: 'Operation:',
+        sum_sr: 'Sites / Risk:',
+        sum_gps: 'Coordinates:',
+        sum_cov: 'Coverage:',
+        sum_srvs: 'Included Services:',
+        sum_wa: 'Send via WhatsApp',
+        sum_copy: 'Copy',
+        sum_pdf: 'Export PDF',
+        lead_badge: 'CEO & LEAD CONSULTANT',
+        lead_role: 'Biologist & Microbiologist • Preventive Controls Qualified Individual (PCQI) • M.Sc. Candidate in Project Management',
+        lead_bio: '+7 years leading international certifications, ISO 19011 audits, FDA PCQI plans, and RUA environmental compliance in citrus, banana, palm, coconut, and avocado.',
+        phi_tag: 'QUICK FIELD TOOL',
+        phi_title: 'Pre-Harvest Interval (PHI / MRL) Calculator',
+        phi_app: 'Application:',
+        phi_days: 'PHI Days:',
+        phi_safe: 'SAFE HARVEST FROM:',
+        c1_tag: 'CASE • PACKHOUSE',
+        c1_t: 'Tahiti Lime to USA & Europe',
+        c1_d: 'PRIMUS GFS v3.2, GLOBALG.A.P. CoC, and official PCQI Plan validation.',
+        c1_m: '98.4% Official Compliance',
+        c2_tag: 'CASE • OPTION 2',
+        c2_t: 'Grower Network in Urabá',
+        c2_d: 'ISO 19011 internal audits across +18 allied banana and fruit farms.',
+        c2_m: '100% Approved Farms',
+        c3_tag: 'CASE • RUA ENVIRONMENTAL',
+        c3_t: 'Plant & Agricultural Core',
+        c3_d: 'Water balances, hazardous waste, and timely RUA filing with IDEAM.',
+        c3_m: 'Zero Environmental Fines',
+        faq_t: 'Frequently Asked Questions on Audits, PCQI & RUA',
+        fq_1_q: 'Do you operate outside Urabá?',
+        fq_1_a: 'Yes. Based in Apartadó with immediate coverage in Urabá and deployments to Córdoba, Antioquia, Eje Cafetero, and Valle del Cauca.',
+        fq_2_q: 'What does PCQI sign-off include?',
+        fq_2_a: 'Technical review of hazard analysis, preventive controls, validation, and official signature per FDA 21 CFR Part 117.',
+        fq_3_q: 'How does digital plant data capture work?',
+        fq_3_a: 'We build custom digital forms tailored to your packing line to log SSOPs, CCPs, and mass balance without duplicate paperwork.',
+        fq_4_q: 'How long does audit preparation take?',
+        fq_4_a: 'A pre-audit takes 1–3 days depending on sites; full implementation typically takes 6 to 10 weeks.',
+        cta_tag: 'NEXT AUDIT CYCLE',
+        cta_title: 'Ready to safeguard your farm or packhouse?',
+        cta_sub: 'Schedule a 15-minute technical call to review your audit dates, PCQI plan, or RUA filing.',
+        cta_btn1: 'Schedule Technical Call',
+        cta_btn2: 'Build Scope Datasheet',
+        radar_tag: 'REGULATORY RADAR • COLOMBIA & USA',
+        radar_title: 'Key Compliance Deadlines',
+        radar_sub: 'Stay ahead of renewals and avoid export holds or environmental fines.',
+        r1_tag: 'IDEAM • JAN – MAR',
+        r1_t: 'Annual RUA Environmental Report',
+        r1_d: 'Consolidate water, energy, and hazardous waste balances before the national deadline.',
+        r1_cta: 'Schedule RUA review →',
+        r2_tag: 'ICA • RES. 0824',
+        r2_t: 'Export Farm & MRL Compliance',
+        r2_d: 'Phytosanitary registration validity, water testing, and PHI interval controls.',
+        r2_cta: 'Check ICA readiness →',
+        r3_tag: 'FDA • 21 CFR 117',
+        r3_t: 'PCQI Plan Revalidation',
+        r3_d: 'Food safety plan reanalysis at least every 3 years, or sooner if there are changes or new hazards.',
+        r3_cta: 'Request PCQI sign-off →',
+        q_aud: 'Internal Audit',
+        q_pcqi: 'PCQI Plan',
+        q_rua: 'RUA Report',
+        q_dig: 'Digital Traceability',
+        mod_deliv: 'INCLUDED DELIVERABLES',
+        mod_add: 'Add to Scope Builder',
+        idx_1: "The Perfect Binder Myth vs. Operational Reality",
+        idx_2: "Profile of the Frontline Leader",
+        idx_3: "The Backbone: Clean Production and Safe Operations",
+        idx_4: "Risk Management and Controls: Protection without Paralysis",
+        idx_5: "Social Awareness: Well-Being that Delivers",
+        idx_6: "The Total Integration Method: Less Paper, More Control",
+        idx_7: "Real Traceability: The Trail that Saves Businesses",
+        idx_8: "The Audit as a Business Tool",
+        idx_9: "Scaling the System: From One Farm to a Company",
+        idx_10: "Supplier Management: Your First Line of Defense",
+        idx_11: "Building a Food Safety Culture from Scratch",
+        idx_12: "Strategic Food Safety Communication",
+        dir_1_d: "Apartadó • IDEAM-accredited. Water testing with no outside freight costs.",
+        dir_2_d: "ONAC ISO/IEC 17025 • Microbiology, surfaces, and MRL residue testing.",
+        dir_3_t: "ONAC Metrology",
+        dir_3_d: "Certified calibration of scales, thermometers, and thermo-hygrometers.",
+        dir_4_t: "Signage & SSOPs",
+        dir_4_d: "PVC GMP/OHS signs and food-grade sanitizers with SDS.",
+        risk_1: "Low (Maintenance)",
+        risk_2: "Medium (Upcoming audit)",
+        risk_3: "High (From scratch)",
+        road_pcqi: "PCQI Plan (FDA)",
+        road_rua: "RUA Report",
+        node_1_d: "GLOBALG.A.P. / MRL",
+        node_3_d: "FDA / EU / RUA",
+        li_off: "Official LinkedIn",
+        aud_iso: "ISO 19011 Auditor",
+        copy_ok: "Datasheet copied!"
+      }
+    };
+
+    // Frases en español que genera JavaScript (tarjetas, resumen, mensajes) y su versión en inglés
+    const enPhrases = {
+      "Producción Primaria (Fincas y Núcleos)": "Primary Production (Farms & Clusters)",
+      "Inocuidad agrícola, control de agroquímicos (LMR) y trazabilidad desde el lote.": "On-farm food safety, agrochemical control (MRL), and traceability from the lot.",
+      "Implementación y auditoría interna Opción 1 y Opción 2 en frutas y hortalizas.": "Implementation and internal audits, Option 1 and Option 2, for fruit and vegetables.",
+      "PRIMUS GFS v3.2 (Finca)": "PRIMUS GFS v3.2 (Farm)",
+      "Buenas prácticas agrícolas, cosecha higiénica y evaluación de riesgos.": "Good agricultural practices, hygienic harvest, and risk assessment.",
+      "ICA Predio Exportador": "ICA Export Farm",
+      "Registro y renovación fitosanitaria ante el ICA (Res. 0824).": "Phytosanitary registration and renewal with ICA (Res. 0824).",
+      "USDA Orgánico / UE": "USDA Organic / EU",
+      "Trazabilidad de insumos permitidos y planes de manejo orgánico.": "Traceability of permitted inputs and organic management plans.",
+      "Plantas Empacadoras y Agroindustria": "Packhouses & Agro-Industry",
+      "Control sanitario, POES, HACCP y cadena de custodia finca–planta.": "Sanitary control, SSOPs, HACCP, and farm-to-plant chain of custody.",
+      "PRIMUS GFS v3.2 (Empaque)": "PRIMUS GFS v3.2 (Packing)",
+      "Diseño sanitario de flujo, POES, HACCP y control microbiológico.": "Sanitary flow design, SSOPs, HACCP, and microbiological control.",
+      "Cadena de custodia, segregación de lotes y balance de masas.": "Chain of custody, lot segregation, and mass balance.",
+      "BPM (Res. 2674 de 2013)": "GMP (Res. 2674 of 2013)",
+      "Planes de saneamiento y cumplimiento sanitario INVIMA.": "Sanitation plans and INVIMA sanitary compliance.",
+      "Sistemas avanzados de inocuidad alimentaria para exportación.": "Advanced food safety systems for export.",
+      "Regulación FSMA (FDA — Estados Unidos)": "FSMA Regulation (FDA — United States)",
+      "Revisión y firma técnica por Individuo Calificado en Controles Preventivos (PCQI).": "Technical review and sign-off by a Preventive Controls Qualified Individual (PCQI).",
+      "Plan PCQI (21 CFR 117)": "PCQI Plan (21 CFR 117)",
+      "Revisión, validación y firma oficial del Food Safety Plan.": "Review, validation, and official sign-off of the Food Safety Plan.",
+      "Food Defense y VACCP": "Food Defense & VACCP",
+      "Análisis de vulnerabilidades contra adulteración intencional y fraude.": "Vulnerability assessment against intentional adulteration and fraud.",
+      "Cumplimiento sanitario en agua agrícola, suelo y cosecha.": "Sanitary compliance for agricultural water, soil, and harvest.",
+      "Sostenibilidad y Bienestar Laboral": "Sustainability & Worker Welfare",
+      "Preparación para auditorías éticas y sociales de mercados internacionales.": "Preparation for ethical and social audits in international markets.",
+      "Estándares laborales, seguridad y salud en el trabajo y ética empresarial.": "Labor standards, occupational health and safety, and business ethics.",
+      "Bienestar laboral, biodiversidad y trazabilidad responsable.": "Worker welfare, biodiversity, and responsible traceability.",
+      "Gestión Ambiental y Reporte RUA": "Environmental Management & RUA Report",
+      "Cumplimiento normativo ambiental ante autoridades colombianas e IDEAM.": "Environmental compliance with Colombian authorities and IDEAM.",
+      "Registro Único Ambiental (RUA)": "Single Environmental Registry (RUA)",
+      "Balances de agua, energía, residuos y diligenciamiento ante IDEAM.": "Water, energy, and waste balances, and filing with IDEAM.",
+      "Planes de Manejo Ambiental (PMA)": "Environmental Management Plans (PMA)",
+      "Implementación operativa en fincas, empacadoras y plantas extractoras.": "Operational rollout in farms, packhouses, and extraction mills.",
+      "PGIRS y RESPEL": "Solid & Hazardous Waste (PGIRS / RESPEL)",
+      "Gestión de envases agroquímicos, vertimientos y concesión de aguas.": "Management of agrochemical containers, discharges, and water permits.",
+      "Auditorías Internas ISO 19011": "ISO 19011 Internal Audits",
+      "Evaluación imparcial en fincas individuales, empacadoras y redes Opción 2.": "Impartial assessment of individual farms, packhouses, and Option 2 networks.",
+      "Verificación en campo y planta bajo lista de chequeo vigente": "Field and plant verification against the current checklist",
+      "Simulacro de trazabilidad y balance de masas en tiempo real": "Real-time traceability and mass balance drill",
+      "Cobertura de fincas aliadas para Comercializadoras (Opción 2)": "Coverage of allied farms for exporter groups (Option 2)",
+      "Informe ejecutivo con plan de cierre de no conformidades": "Executive report with a non-conformity closure plan",
+      "Revisión y Firma PCQI (FDA)": "PCQI Review & Sign-Off (FDA)",
+      "Validación de Planes de Inocuidad FSMA, Food Defense y Food Fraud.": "Validation of FSMA Food Safety, Food Defense, and Food Fraud plans.",
+      "Revisión y firma por Individuo Calificado (PCQI)": "Review and sign-off by a Qualified Individual (PCQI)",
+      "Validación de controles preventivos (21 CFR Parte 117)": "Preventive controls validation (21 CFR Part 117)",
+      "Estructuración de planes Food Defense y VACCP": "Development of Food Defense and VACCP plans",
+      "Revalidación anual y actualización por cambios de línea": "Annual revalidation and updates for line changes",
+      "Implementación \"Llave en Mano\"": "Turnkey Implementation",
+      "Diseño documental a la medida, adecuación sanitaria y acompañamiento hasta certificar.": "Tailored documentation, sanitary upgrades, and support through certification.",
+      "Diagnóstico inicial y matriz de brechas normativas": "Initial diagnosis and compliance gap matrix",
+      "Manuales, POES, análisis de riesgos y registros operativos": "Manuals, SSOPs, risk analysis, and operating records",
+      "Diseño de flujos sanitarios y señalización técnica": "Sanitary flow design and technical signage",
+      "Acompañamiento en auditoría oficial y cierre de hallazgos": "Support during the official audit and closure of findings",
+      "Diligenciamiento RUA (IDEAM), Planes de Manejo Ambiental (PMA) y PGIRS.": "RUA filing (IDEAM), Environmental Management Plans (PMA), and solid waste plans (PGIRS).",
+      "Recopilación de balances y radicación RUA ante IDEAM": "Balance compilation and RUA filing with IDEAM",
+      "Diseño e implementación de Planes de Manejo Ambiental (PMA)": "Design and rollout of Environmental Management Plans (PMA)",
+      "Control de residuos peligrosos (RESPEL) y vertimientos": "Control of hazardous waste (RESPEL) and discharges",
+      "Articulación con Rainforest Alliance y GLOBALG.A.P.": "Alignment with Rainforest Alliance and GLOBALG.A.P.",
+      "Acompañamiento Mensual (Iguala)": "Monthly Support (Retainer)",
+      "Soporte técnico continuo en campo y planta sin costos de nómina permanente.": "Ongoing technical support in field and plant without permanent payroll costs.",
+      "Visitas periódicas programadas en campo y/o empacadora": "Scheduled regular visits to field and/or packhouse",
+      "Seguimiento de análisis microbiológicos y fisicoquímicos": "Follow-up of microbiological and physicochemical tests",
+      "Atención técnica ante requerimientos de clientes y entes": "Technical response to customer and authority requests",
+      "Preparación continua para auditorías no anunciadas": "Continuous readiness for unannounced audits",
+      "Capacitación y Manipulación": "Training & Food Handling",
+      "Cursos certificados en BPM, auditores internos y talleres prácticos en sitio.": "Certified GMP courses, internal auditor training, and hands-on on-site workshops.",
+      "Curso de Manipulación Higiénica de Alimentos con constancias": "Hygienic Food Handling course with certificates",
+      "Formación de Auditores Internos (GLOBALG.A.P., PRIMUS, SMETA)": "Internal Auditor training (GLOBALG.A.P., PRIMUS, SMETA)",
+      "Talleres de cosecha higiénica, LMR y cultura de inocuidad": "Workshops on hygienic harvest, MRLs, and food safety culture",
+      "Material visual práctico para operarios y cuadrillas": "Practical visual materials for operators and crews",
+      "Toma de Datos y Trazabilidad Digital": "Data Capture & Digital Traceability",
+      "Herramientas digitales a medida para capturar registros de planta y balance de masas.": "Custom digital tools to capture plant records and mass balance.",
+      "Formularios digitales a medida (POES, PCC, recepción)": "Custom digital forms (SSOPs, CCPs, receiving)",
+      "Trazabilidad automatizada finca–planta y balance de masas": "Automated farm-to-plant traceability and mass balance",
+      "Alertas tempranas de desviación antes de auditorías": "Early deviation alerts before audits",
+      "Evidencia digital organizada lista para auditar": "Organized digital evidence, ready to audit",
+      "Ver entregables": "View deliverables",
+      "Vista ampliada": "Expanded view",
+      "+ Cotizar": "+ Quote",
+      "Nivel alto. Recomendamos Pre-Auditoría ISO 19011 de verificación.": "High level. We recommend an ISO 19011 verification pre-audit.",
+      "Brecha media. Recomendamos Implementación + Pre-Auditoría.": "Medium gap. We recommend Implementation + Pre-Audit.",
+      "Brecha crítica. Recomendamos Implementación Llave en Mano.": "Critical gap. We recommend Turnkey Implementation.",
+      "Sem 1–2: Diagnóstico y análisis de agua/suelo": "Wk 1–2: Diagnosis and water/soil testing",
+      "Sem 3–5: Registros LMR, POES y bienestar": "Wk 3–5: MRL records, SSOPs, and worker welfare",
+      "Sem 6–7: Pre-auditoría ISO 19011 y cierre": "Wk 6–7: ISO 19011 pre-audit and closure",
+      "Sem 1–2: Flujo sanitario y prerrequisitos": "Wk 1–2: Sanitary flow and prerequisites",
+      "Sem 3–6: HACCP, trazabilidad y microbiología": "Wk 3–6: HACCP, traceability, and microbiology",
+      "Sem 7–8: Simulacro oficial y certificación": "Wk 7–8: Official drill and certification",
+      "Sem 1: Análisis de peligros (21 CFR 117)": "Wk 1: Hazard analysis (21 CFR 117)",
+      "Sem 2: Controles preventivos, Food Defense y VACCP": "Wk 2: Preventive controls, Food Defense, and VACCP",
+      "Sem 3: Validación y firma oficial PCQI": "Wk 3: Validation and official PCQI sign-off",
+      "Sem 1: Inventario hídrico, energético y RESPEL": "Wk 1: Water, energy, and hazardous waste inventory",
+      "Sem 2: Validación de soportes y balances": "Wk 2: Validation of records and balances",
+      "Sem 3: Radicación oficial RUA ante IDEAM": "Wk 3: Official RUA filing with IDEAM",
+      "Claves para aprobar GLOBALG.A.P. IFA v6 sin no conformidades": "Keys to passing GLOBALG.A.P. IFA v6 with no non-conformities",
+      "Cómo preparar tu Plan PCQI y Food Defense para exportar a EE. UU.": "How to prepare your PCQI and Food Defense plan to export to the USA",
+      "Diligenciamiento del RUA (IDEAM) sin errores en plantas y fincas": "Error-free RUA (IDEAM) filing for plants and farms",
+      "CAMPO": "FIELD",
+      "AMBIENTAL": "ENVIRONMENTAL",
+      "Plan PCQI y FDA": "PCQI Plan & FDA",
+      "Reporte RUA IDEAM": "RUA Report (IDEAM)",
+      "Solicita el enlace de grabación completa o agéndalo como taller privado para tu equipo técnico:": "Request the full recording link or book it as a private workshop for your technical team:",
+      "Solicitar Acceso por WhatsApp": "Request Access via WhatsApp",
+      "Hola David, quisiera acceder a la cápsula técnica:": "Hello David, I would like access to the technical briefing:",
+      "CERTIFICADO AUTÉNTICO": "AUTHENTIC CERTIFICATE",
+      "Fecha:": "Date:",
+      "VIGENTE": "VALID",
+      "Formación / Auditoría Técnica BIOCERT": "BIOCERT Training / Technical Audit",
+      "Auditoría Interna ISO 19011 & GLOBALG.A.P. IFA v6": "ISO 19011 Internal Audit & GLOBALG.A.P. IFA v6",
+      "Manipulación Higiénica de Alimentos y POES (Res. 2674)": "Hygienic Food Handling & SSOPs (Res. 2674)",
+      "18 Nov 2026": "Nov 18, 2026",
+      "02 Dic 2026": "Dec 2, 2026",
+      "Ingresa un código válido (ej. BIO-2026-001).": "Enter a valid code (e.g. BIO-2026-001).",
+      "Consultando registro": "Checking record",
+      "Código": "Code",
+      "no encontrado en vista previa.": "not found in preview.",
+      "Puedes verificarlo directamente en nuestro repositorio oficial:": "You can verify it directly in our official repository:",
+      "Abrir Repositorio Oficial": "Open Official Repository",
+      "no registrado.": "not registered.",
+      "Verifica que esté escrito exactamente como aparece en el diploma o escríbenos por WhatsApp.": "Check that it is typed exactly as shown on the certificate, or message us on WhatsApp.",
+      "Consulta el documento oficial en nuestro repositorio. Código:": "Check the official document in our repository. Code:",
+      "Finca Productora": "Producer Farm",
+      "Planta Empacadora": "Packhouse Plant",
+      "Agroindustria / Extractora": "Agro-Industry / Mill",
+      "Comercializadora (Opción 2)": "Exporter Group (Option 2)",
+      "Bajo Riesgo": "Low Risk",
+      "Medio Riesgo": "Medium Risk",
+      "Alto Riesgo": "High Risk",
+      "sitio": "site",
+      "sitios": "sites",
+      "Local Urabá": "Local, Urabá",
+      "Nacional": "Nationwide",
+      "desde Apartadó": "from Apartadó",
+      "Selecciona al menos un servicio.": "Select at least one service.",
+      "Hola David (BIOCERT AGROASESORES), solicito propuesta técnica:": "Hello David (BIOCERT AGROASESORES), I would like a technical proposal:",
+      "Empresa / Finca:": "Company / Farm:",
+      "Contacto:": "Contact:",
+      "Operación:": "Operation:",
+      "Sitios / Riesgo:": "Sites / Risk:",
+      "de Apartadó": "from Apartadó",
+      "Servicios:": "Services:",
+      "Por definir": "To be defined",
+      "BIOCERT AGROASESORES | Cultivando Certificaciones, Cosechando Confianza": "BIOCERT AGROASESORES | Cultivating Certifications, Harvesting Trust",
+      "Empresa / Finca (Opcional)": "Company / Farm (Optional)",
+      "Nombre y Cargo (Opcional)": "Name & Job Title (Optional)",
+      "Ej: BIO-2026-001": "E.g. BIO-2026-001",
+      "Volver arriba": "Back to top",
+      "Cambiar tema": "Change theme",
+      "Menú": "Menu",
+      "Menú móvil": "Mobile menu",
+      "Navegación principal": "Main navigation",
+      "Eslogan institucional en movimiento": "Scrolling company slogan",
+      "Hola David, me interesa adquirir o conocer más sobre tu libro Manual Táctico del Implementador.": "Hello David, I am interested in buying or learning more about your book, Tactical Manual of the Implementer.",
+      "Hola David, necesito apoyo con el Reporte RUA ante IDEAM.": "Hello David, I need support with the RUA report to IDEAM.",
+      "Hola David, necesito asesoría sobre registro ICA y auditoría de finca.": "Hello David, I need advice on ICA registration and a farm audit.",
+      "Hola David, requiero revisión y firma PCQI para nuestro plan FDA.": "Hello David, I need PCQI review and sign-off for our FDA plan.",
+      "Hola David, quiero hablar sobre Auditoría Interna ISO 19011.": "Hello David, I would like to talk about an ISO 19011 internal audit.",
+      "Hola David, quiero hablar sobre Plan PCQI (FDA).": "Hello David, I would like to talk about a PCQI plan (FDA).",
+      "Hola David, quiero hablar sobre Reporte RUA (IDEAM).": "Hello David, I would like to talk about the RUA report (IDEAM).",
+      "Hola David, quiero hablar sobre Trazabilidad Digital en planta.": "Hello David, I would like to talk about digital traceability in our plant.",
+      "Hola David, quisiera agendar una conversación técnica de 15 minutos sobre nuestra operación.": "Hello David, I would like to schedule a 15-minute technical call about our operation.",
+      "Hola David, requiero asesoría técnica con BIOCERT AGROASESORES.": "Hello David, I need technical advice from BIOCERT AGROASESORES."
+    };
+    const t = es => (currentLang === 'en' && enPhrases[es]) || es;
+
+    const esSnapshot = new Map();
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      esSnapshot.set(el, el.innerHTML);
+    });
+    const esAttrs = [];
+    ['placeholder', 'title', 'aria-label'].forEach(attr => {
+      document.querySelectorAll(`[${attr}]`).forEach(el => {
+        if (enPhrases[el.getAttribute(attr)]) esAttrs.push([el, attr, el.getAttribute(attr)]);
+      });
+    });
+    const esWaLinks = [...document.querySelectorAll('a[href^="https://wa.me/"]')].map(el => [el, new URL(el.href).searchParams.get('text')]);
+    const esTitle = document.title;
+
+    const langToggleBtn = document.getElementById('langToggleBtn');
+    const langLabel = document.getElementById('langLabel');
+    if (langToggleBtn) {
+      langToggleBtn.addEventListener('click', () => {
+        currentLang = currentLang === 'es' ? 'en' : 'es';
+        langLabel.textContent = currentLang === 'es' ? 'EN' : 'ES';
+        document.documentElement.lang = currentLang;
+        document.title = t(esTitle);
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.dataset.i18n;
+          if (currentLang === 'en' && i18nDict.en[key]) {
+            el.innerHTML = i18nDict.en[key];
+          } else if (esSnapshot.has(el)) {
+            el.innerHTML = esSnapshot.get(el);
+          }
+        });
+        esAttrs.forEach(([el, attr, es]) => el.setAttribute(attr, t(es)));
+        esWaLinks.forEach(([el, es]) => { el.href = `https://wa.me/573202195973?text=${encodeURIComponent(t(es))}`; });
+        renderNormTab(document.querySelector('#normTabs .tab.active').dataset.k);
+        renderServicesCards(document.querySelector('#srvFilters .flt-pill.active').dataset.f);
+        renderVideos();
+        renderRoadmap();
+        renderCfgChecks();
+        updateDiag();
+        updateCfg();
+        updatePhi();
+        if (redrawCert) redrawCert();
+      });
+    }
+
+    // 1. EXPLORADOR DE ESTÁNDARES Y RUA
+    const normsMap = {
+      finca: {
+        title: 'Producción Primaria (Fincas y Núcleos)',
+        desc: 'Inocuidad agrícola, control de agroquímicos (LMR) y trazabilidad desde el lote.',
+        items: [
+          { name: 'GLOBALG.A.P. IFA v6', detail: 'Implementación y auditoría interna Opción 1 y Opción 2 en frutas y hortalizas.' },
+          { name: 'PRIMUS GFS v3.2 (Finca)', detail: 'Buenas prácticas agrícolas, cosecha higiénica y evaluación de riesgos.' },
+          { name: 'ICA Predio Exportador', detail: 'Registro y renovación fitosanitaria ante el ICA (Res. 0824).' },
+          { name: 'USDA Orgánico / UE', detail: 'Trazabilidad de insumos permitidos y planes de manejo orgánico.' }
+        ]
+      },
+      planta: {
+        title: 'Plantas Empacadoras y Agroindustria',
+        desc: 'Control sanitario, POES, HACCP y cadena de custodia finca–planta.',
+        items: [
+          { name: 'PRIMUS GFS v3.2 (Empaque)', detail: 'Diseño sanitario de flujo, POES, HACCP y control microbiológico.' },
+          { name: 'GLOBALG.A.P. CoC', detail: 'Cadena de custodia, segregación de lotes y balance de masas.' },
+          { name: 'BPM (Res. 2674 de 2013)', detail: 'Planes de saneamiento y cumplimiento sanitario INVIMA.' },
+          { name: 'FSSC 22000 / BRCGS', detail: 'Sistemas avanzados de inocuidad alimentaria para exportación.' }
+        ]
+      },
+      fda: {
+        title: 'Regulación FSMA (FDA — Estados Unidos)',
+        desc: 'Revisión y firma técnica por Individuo Calificado en Controles Preventivos (PCQI).',
+        items: [
+          { name: 'Plan PCQI (21 CFR 117)', detail: 'Revisión, validación y firma oficial del Food Safety Plan.' },
+          { name: 'Food Defense y VACCP', detail: 'Análisis de vulnerabilidades contra adulteración intencional y fraude.' },
+          { name: 'PSA Grower Rule', detail: 'Cumplimiento sanitario en agua agrícola, suelo y cosecha.' }
+        ]
+      },
+      social: {
+        title: 'Sostenibilidad y Bienestar Laboral',
+        desc: 'Preparación para auditorías éticas y sociales de mercados internacionales.',
+        items: [
+          { name: 'SMETA (Sedex)', detail: 'Estándares laborales, seguridad y salud en el trabajo y ética empresarial.' },
+          { name: 'GRASP / Rainforest Alliance', detail: 'Bienestar laboral, biodiversidad y trazabilidad responsable.' }
+        ]
+      },
+      ambiental: {
+        title: 'Gestión Ambiental y Reporte RUA',
+        desc: 'Cumplimiento normativo ambiental ante autoridades colombianas e IDEAM.',
+        items: [
+          { name: 'Registro Único Ambiental (RUA)', detail: 'Balances de agua, energía, residuos y diligenciamiento ante IDEAM.' },
+          { name: 'Planes de Manejo Ambiental (PMA)', detail: 'Implementación operativa en fincas, empacadoras y plantas extractoras.' },
+          { name: 'PGIRS y RESPEL', detail: 'Gestión de envases agroquímicos, vertimientos y concesión de aguas.' }
+        ]
+      }
+    };
+
+    const normPanel = document.getElementById('normPanel');
+    function renderNormTab(key) {
+      const data = normsMap[key];
+      if (!data || !normPanel) return;
+      normPanel.innerHTML = `
+        <h3 style="font-size:21px;margin-bottom:6px">${t(data.title)}</h3>
+        <p style="font-size:14px;color:var(--mute)">${t(data.desc)}</p>
+        <div class="std-grid">
+          ${data.items.map(it => `
+            <div class="std-item">
+              <h4>${t(it.name)}</h4>
+              <p>${t(it.detail)}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+    document.querySelectorAll('#normTabs .tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#normTabs .tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderNormTab(btn.dataset.k);
+      });
+    });
+    renderNormTab('finca');
+
+    // 2. PORTAFOLIO DE SERVICIOS + MODAL DE ENTREGABLES
+    const servicesList = [
+      {
+        id: 'auditorias',
+        code: 'BIO-01',
+        cat: 'auditoria',
+        ico: 'fa-magnifying-glass-chart',
+        title: 'Auditorías Internas ISO 19011',
+        desc: 'Evaluación imparcial en fincas individuales, empacadoras y redes Opción 2.',
+        deliverables: [
+          'Verificación en campo y planta bajo lista de chequeo vigente',
+          'Simulacro de trazabilidad y balance de masas en tiempo real',
+          'Cobertura de fincas aliadas para Comercializadoras (Opción 2)',
+          'Informe ejecutivo con plan de cierre de no conformidades'
+        ]
+      },
+      {
+        id: 'pcqi',
+        code: 'BIO-02',
+        cat: 'auditoria',
+        ico: 'fa-file-shield',
+        title: 'Revisión y Firma PCQI (FDA)',
+        desc: 'Validación de Planes de Inocuidad FSMA, Food Defense y Food Fraud.',
+        deliverables: [
+          'Revisión y firma por Individuo Calificado (PCQI)',
+          'Validación de controles preventivos (21 CFR Parte 117)',
+          'Estructuración de planes Food Defense y VACCP',
+          'Revalidación anual y actualización por cambios de línea'
+        ]
+      },
+      {
+        id: 'implementacion',
+        code: 'BIO-03',
+        cat: 'campo',
+        ico: 'fa-compass-drafting',
+        title: 'Implementación "Llave en Mano"',
+        desc: 'Diseño documental a la medida, adecuación sanitaria y acompañamiento hasta certificar.',
+        deliverables: [
+          'Diagnóstico inicial y matriz de brechas normativas',
+          'Manuales, POES, análisis de riesgos y registros operativos',
+          'Diseño de flujos sanitarios y señalización técnica',
+          'Acompañamiento en auditoría oficial y cierre de hallazgos'
+        ]
+      },
+      {
+        id: 'ambiental',
+        code: 'BIO-04',
+        cat: 'campo',
+        ico: 'fa-earth-americas',
+        title: 'Gestión Ambiental y Reporte RUA',
+        desc: 'Diligenciamiento RUA (IDEAM), Planes de Manejo Ambiental (PMA) y PGIRS.',
+        deliverables: [
+          'Recopilación de balances y radicación RUA ante IDEAM',
+          'Diseño e implementación de Planes de Manejo Ambiental (PMA)',
+          'Control de residuos peligrosos (RESPEL) y vertimientos',
+          'Articulación con Rainforest Alliance y GLOBALG.A.P.'
+        ]
+      },
+      {
+        id: 'iguala',
+        code: 'BIO-05',
+        cat: 'campo',
+        ico: 'fa-calendar-check',
+        title: 'Acompañamiento Mensual (Iguala)',
+        desc: 'Soporte técnico continuo en campo y planta sin costos de nómina permanente.',
+        deliverables: [
+          'Visitas periódicas programadas en campo y/o empacadora',
+          'Seguimiento de análisis microbiológicos y fisicoquímicos',
+          'Atención técnica ante requerimientos de clientes y entes',
+          'Preparación continua para auditorías no anunciadas'
+        ]
+      },
+      {
+        id: 'capacitacion',
+        code: 'BIO-06',
+        cat: 'digital',
+        ico: 'fa-chalkboard-user',
+        title: 'Capacitación y Manipulación',
+        desc: 'Cursos certificados en BPM, auditores internos y talleres prácticos en sitio.',
+        deliverables: [
+          'Curso de Manipulación Higiénica de Alimentos con constancias',
+          'Formación de Auditores Internos (GLOBALG.A.P., PRIMUS, SMETA)',
+          'Talleres de cosecha higiénica, LMR y cultura de inocuidad',
+          'Material visual práctico para operarios y cuadrillas'
+        ]
+      },
+      {
+        id: 'digitalizacion',
+        code: 'BIO-07',
+        cat: 'digital',
+        ico: 'fa-laptop-code',
+        title: 'Toma de Datos y Trazabilidad Digital',
+        desc: 'Herramientas digitales a medida para capturar registros de planta y balance de masas.',
+        deliverables: [
+          'Formularios digitales a medida (POES, PCC, recepción)',
+          'Trazabilidad automatizada finca–planta y balance de masas',
+          'Alertas tempranas de desviación antes de auditorías',
+          'Evidencia digital organizada lista para auditar'
+        ]
+      }
+    ];
+
+    const servicesGrid = document.getElementById('servicesGrid');
+    const srvModal = document.getElementById('srvModal');
+    let activeModalSrvId = null;
+
+    function renderServicesCards(filter = 'all') {
+      if (!servicesGrid) return;
+      const list = filter === 'all' ? servicesList : servicesList.filter(s => s.cat === filter);
+      servicesGrid.innerHTML = list.map(s => `
+        <div class="srv-card">
+          <div>
+            <div class="srv-top">
+              <div class="srv-ico"><i class="fa-solid ${s.ico}"></i></div>
+              <span class="srv-code">${s.code}</span>
+            </div>
+            <h3>${t(s.title)}</h3>
+            <p>${t(s.desc)}</p>
+            <details class="srv-acc">
+              <summary>
+                <span><i class="fa-solid fa-list-check" style="margin-right:6px"></i>${t('Ver entregables')} (${s.deliverables.length})</span>
+                <i class="fa-solid fa-chevron-down acc-chev" style="font-size:11px"></i>
+              </summary>
+              <ul class="srv-list" style="margin-top:10px;margin-bottom:4px">
+                ${s.deliverables.map(d => `<li><i class="fa-solid fa-check"></i>${t(d)}</li>`).join('')}
+              </ul>
+            </details>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:12px;border-top:1px solid var(--border)">
+            <button type="button" class="btn g" style="padding:8px 12px;font-size:12px" onclick="openSrvModal('${s.id}')">
+              ${t('Vista ampliada')}
+            </button>
+            <button type="button" class="btn" style="padding:8px 13px;font-size:12px" onclick="quickSelectSrv('${s.id}')">
+              ${t('+ Cotizar')}
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.querySelectorAll('#srvFilters .flt-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('#srvFilters .flt-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        renderServicesCards(pill.dataset.f);
+      });
+    });
+    renderServicesCards('all');
+
+    function openSrvModal(id) {
+      const s = servicesList.find(x => x.id === id);
+      if (!s || !srvModal) return;
+      activeModalSrvId = id;
+      document.getElementById('srvModalCode').textContent = s.code;
+      document.getElementById('srvModalTitle').textContent = t(s.title);
+      document.getElementById('srvModalDesc').textContent = t(s.desc);
+      document.getElementById('srvModalList').innerHTML = s.deliverables.map(d => `
+        <li><i class="fa-solid fa-circle-check" style="color:var(--neon);margin-right:8px"></i>${t(d)}</li>
+      `).join('');
+      srvModal.classList.add('open');
+    }
+
+    const closeSrvModalBtn = document.getElementById('closeSrvModal');
+    if (closeSrvModalBtn) closeSrvModalBtn.addEventListener('click', () => srvModal.classList.remove('open'));
+    if (srvModal) srvModal.addEventListener('click', e => { if (e.target === srvModal) srvModal.classList.remove('open'); });
+
+    const selectedSrvs = new Set(['implementacion', 'auditorias']);
+    function renderCfgChecks() {
+      const box = document.getElementById('cfgChecks');
+      if (!box) return;
+      box.innerHTML = servicesList.map(s => `
+        <label class="chk-lbl">
+          <input type="checkbox" value="${s.id}" ${selectedSrvs.has(s.id) ? 'checked' : ''}>
+          <span>${t(s.title)}</span>
+        </label>
+      `).join('');
+      box.querySelectorAll('input').forEach(chk => {
+        chk.addEventListener('change', e => {
+          if (e.target.checked) selectedSrvs.add(e.target.value);
+          else selectedSrvs.delete(e.target.value);
+          updateCfg();
+        });
+      });
+    }
+
+    function quickSelectSrv(id) {
+      selectedSrvs.add(id);
+      renderCfgChecks();
+      updateCfg();
+      const cfgEl = document.getElementById('configurador');
+      if (cfgEl) cfgEl.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    const srvModalPickBtn = document.getElementById('srvModalPickBtn');
+    if (srvModalPickBtn) {
+      srvModalPickBtn.addEventListener('click', () => {
+        if (activeModalSrvId) quickSelectSrv(activeModalSrvId);
+        srvModal.classList.remove('open');
+      });
+    }
+
+    // 3. AUTODIAGNÓSTICO, SIMULADOR ROI Y HOJA DE RUTA
+    function updateDiag() {
+      const checks = document.querySelectorAll('.dq');
+      if (!checks.length) return;
+      const done = Array.from(checks).filter(c => c.checked).length;
+      const pct = Math.round((done / checks.length) * 100);
+      const pctEl = document.getElementById('diagPct');
+      const barEl = document.getElementById('diagBar');
+      const msgEl = document.getElementById('diagMsg');
+      if (pctEl) pctEl.textContent = pct + '%';
+      if (barEl) barEl.style.width = pct + '%';
+      if (msgEl) {
+        if (pct >= 80) msgEl.textContent = t('Nivel alto. Recomendamos Pre-Auditoría ISO 19011 de verificación.');
+        else if (pct >= 40) msgEl.textContent = t('Brecha media. Recomendamos Implementación + Pre-Auditoría.');
+        else msgEl.textContent = t('Brecha crítica. Recomendamos Implementación Llave en Mano.');
+      }
+    }
+    document.querySelectorAll('.dq').forEach(c => c.addEventListener('change', updateDiag));
+    updateDiag();
+
+    function applyDiagToConfig() {
+      selectedSrvs.add('auditorias');
+      selectedSrvs.add('implementacion');
+      renderCfgChecks();
+      updateCfg();
+      const cfgEl = document.getElementById('configurador');
+      if (cfgEl) cfgEl.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    const contValRange = document.getElementById('contValRange');
+    if (contValRange) {
+      contValRange.addEventListener('input', () => {
+        const val = parseInt(contValRange.value, 10) || 24000;
+        const loss = Math.round(val * 1.3);
+        const ratio = (loss / 1680).toFixed(1) + 'x';
+        document.getElementById('contValTxt').textContent = 'USD $' + val.toLocaleString('en-US');
+        document.getElementById('roiLoss').textContent = 'USD $' + loss.toLocaleString('en-US');
+        document.getElementById('roiRatio').textContent = ratio;
+      });
+    }
+
+    const roadmaps = {
+      ggap: ['Sem 1–2: Diagnóstico y análisis de agua/suelo', 'Sem 3–5: Registros LMR, POES y bienestar', 'Sem 6–7: Pre-auditoría ISO 19011 y cierre'],
+      primus: ['Sem 1–2: Flujo sanitario y prerrequisitos', 'Sem 3–6: HACCP, trazabilidad y microbiología', 'Sem 7–8: Simulacro oficial y certificación'],
+      pcqi: ['Sem 1: Análisis de peligros (21 CFR 117)', 'Sem 2: Controles preventivos, Food Defense y VACCP', 'Sem 3: Validación y firma oficial PCQI'],
+      rua: ['Sem 1: Inventario hídrico, energético y RESPEL', 'Sem 2: Validación de soportes y balances', 'Sem 3: Radicación oficial RUA ante IDEAM']
+    };
+    const roadmapSel = document.getElementById('roadmapSel');
+    function renderRoadmap() {
+      const box = document.getElementById('ganttSteps');
+      if (!box || !roadmapSel) return;
+      const steps = roadmaps[roadmapSel.value] || roadmaps.ggap;
+      box.innerHTML = steps.map(st => `<div style="padding:7px 10px;border-radius:9px;background:rgba(124,232,72,0.08);border:1px solid var(--border)">${t(st)}</div>`).join('');
+    }
+    if (roadmapSel) { roadmapSel.addEventListener('change', renderRoadmap); renderRoadmap(); }
+
+    // 4. WEBINARS Y CÁPSULAS TÉCNICAS
+    const videosData = [
+      { title: 'Claves para aprobar GLOBALG.A.P. IFA v6 sin no conformidades', dur: '14:20', tag: 'CAMPO', topic: 'GLOBALG.A.P. IFA v6' },
+      { title: 'Cómo preparar tu Plan PCQI y Food Defense para exportar a EE. UU.', dur: '18:45', tag: 'FDA FSMA', topic: 'Plan PCQI y FDA' },
+      { title: 'Diligenciamiento del RUA (IDEAM) sin errores en plantas y fincas', dur: '12:10', tag: 'AMBIENTAL', topic: 'Reporte RUA IDEAM' }
+    ];
+    const videosGrid = document.getElementById('videosGrid');
+    const vidModal = document.getElementById('vidModal');
+    function renderVideos() {
+      if (!videosGrid) return;
+      videosGrid.innerHTML = videosData.map((v, idx) => `
+        <div class="vid-card">
+          <div>
+            <div class="vid-thumb" onclick="openVidModal(${idx})">
+              <div class="play-circle"><i class="fa-solid fa-play"></i></div>
+              <span class="vid-dur">${v.dur}</span>
+            </div>
+            <span class="srv-code">${t(v.tag)}</span>
+            <h3 style="font-size:16px;margin-top:8px">${t(v.title)}</h3>
+          </div>
+        </div>
+      `).join('');
+    }
+    renderVideos();
+    function openVidModal(idx) {
+      const v = videosData[idx];
+      if (!v || !vidModal) return;
+      document.getElementById('vidModalTitle').textContent = t(v.title);
+      document.getElementById('vidModalBody').innerHTML = `
+        <p style="font-size:14px;color:var(--mute);margin:14px 0">${t('Solicita el enlace de grabación completa o agéndalo como taller privado para tu equipo técnico:')}</p>
+        <a href="https://wa.me/573202195973?text=${encodeURIComponent(t('Hola David, quisiera acceder a la cápsula técnica:') + ' ' + t(v.topic))}" target="_blank" rel="noopener" class="btn" style="width:100%">
+          <i class="fa-brands fa-whatsapp"></i> ${t('Solicitar Acceso por WhatsApp')}
+        </a>
+      `;
+      vidModal.classList.add('open');
+    }
+    const closeVidModalBtn = document.getElementById('closeVidModal');
+    if (closeVidModalBtn) closeVidModalBtn.addEventListener('click', () => vidModal.classList.remove('open'));
+    if (vidModal) vidModal.addEventListener('click', e => { if (e.target === vidModal) vidModal.classList.remove('open'); });
+
+    // 5. VALIDADOR DE CERTIFICADOS (CON SOPORTE GOOGLE APPS SCRIPT + REGISTRO DEMO)
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz_TU_ENDPOINT_AQUI/exec';
+    const demoCerts = {
+      'BIO-2026-001': {
+        nombre: 'C.I. Exportadora Urabá Fresh S.A.S.',
+        curso: 'Auditoría Interna ISO 19011 & GLOBALG.A.P. IFA v6',
+        fecha: '18 Nov 2026',
+        intensidad: '16 Horas Técnicas',
+        estado: 'VIGENTE'
+      },
+      'BIO-2026-002': {
+        nombre: 'Planta Empacadora Cítricos del Darién',
+        curso: 'Manipulación Higiénica de Alimentos y POES (Res. 2674)',
+        fecha: '02 Dic 2026',
+        intensidad: '10 Horas Prácticas',
+        estado: 'VIGENTE'
+      }
+    };
+
+    let redrawCert = null; // vuelve a pintar el certificado visible al cambiar de idioma
+    function renderCertCard(code, info, isDemo = false) {
+      redrawCert = () => renderCertCard(code, info, isDemo);
+      const box = document.getElementById('valResult');
+      box.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+          <span style="color:var(--neon);font-weight:800;font-size:13px"><i class="fa-solid fa-circle-check" style="margin-right:6px"></i>${t('CERTIFICADO AUTÉNTICO')}</span>
+          <span class="srv-code">${isDemo ? 'DEMO • ' + code : code}</span>
+        </div>
+        <div class="m-txt" style="font-size:14px;font-weight:700;margin-bottom:4px">${info.nombre || info.participante}</div>
+        <div class="m-txt" style="font-size:12.5px;color:var(--mute);margin-bottom:6px">${t(info.curso || info.programa || 'Formación / Auditoría Técnica BIOCERT')}</div>
+        <div class="m-txt m-wrap" style="display:flex;justify-content:space-between;font-size:11.5px;border-top:1px solid var(--border);padding-top:8px;margin-top:6px">
+          <span><strong>${t('Fecha:')}</strong> ${t(info.fecha || '2026')}</span>
+          <span style="color:var(--gold);font-weight:700">${t(info.estado || 'VIGENTE')}</span>
+        </div>
+      `;
+    }
+
+    function quickCertTest(sampleCode) {
+      const inp = document.getElementById('certCodeInput');
+      inp.value = sampleCode;
+      document.getElementById('validateBtn').click();
+    }
+
+    document.getElementById('validateBtn').addEventListener('click', async () => {
+      const code = document.getElementById('certCodeInput').value.trim().toUpperCase();
+      const box = document.getElementById('valResult');
+      redrawCert = null;
+      if (!code) {
+        box.innerHTML = `<div class="m-txt" style="color:var(--gold);font-size:13.5px;font-weight:700">${t('Ingresa un código válido (ej. BIO-2026-001).')}</div>`;
+        return;
+      }
+      box.innerHTML = `<div class="m-txt mono" style="font-size:13px;color:var(--neon)">${t('Consultando registro')} ${code}...</div>`;
+
+      // Si aún no se ha configurado la URL real de Google Apps Script, usa la base local/demo
+      if (APPS_SCRIPT_URL.includes('TU_ENDPOINT_AQUI')) {
+        setTimeout(() => {
+          if (demoCerts[code]) {
+            renderCertCard(code, demoCerts[code], true);
+          } else {
+            box.innerHTML = `
+              <div class="m-txt" style="font-size:13px;color:var(--gold);font-weight:700;margin-bottom:6px">${t('Código')} ${code} ${t('no encontrado en vista previa.')}</div>
+              <div class="m-txt" style="font-size:12.5px;color:var(--mute);margin-bottom:10px">${t('Puedes verificarlo directamente en nuestro repositorio oficial:')}</div>
+              <a href="https://sites.google.com/view/biocert/descarga-tu-certificado" target="_blank" rel="noopener" class="btn" style="padding:8px 12px;font-size:12px">${t('Abrir Repositorio Oficial')}</a>
+            `;
+          }
+        }, 300);
+        return;
+      }
+
+      try {
+        const res = await fetch(`${APPS_SCRIPT_URL}?codigo=${encodeURIComponent(code)}`);
+        const data = await res.json();
+        if (data && (data.valido || data.encontrado || data.nombre)) {
+          renderCertCard(code, data, false);
+        } else {
+          box.innerHTML = `
+            <div class="m-txt" style="font-size:13px;color:#E05252;font-weight:700;margin-bottom:6px">${t('Código')} ${code} ${t('no registrado.')}</div>
+            <div class="m-txt" style="font-size:12.5px;color:var(--mute)">${t('Verifica que esté escrito exactamente como aparece en el diploma o escríbenos por WhatsApp.')}</div>
+          `;
+        }
+      } catch (e) {
+        box.innerHTML = `
+          <div class="m-txt" style="font-size:13.5px;margin-bottom:8px">${t('Consulta el documento oficial en nuestro repositorio. Código:')} <strong>${code}</strong></div>
+          <a href="https://sites.google.com/view/biocert/descarga-tu-certificado" target="_blank" rel="noopener" class="btn" style="padding:8px 12px;font-size:12px">${t('Abrir Repositorio Oficial')}</a>
+        `;
+      }
+    });
+
+    // 6. CONFIGURADOR Y MAPA GPS
+    let curOp = 'Finca Productora';
+    let curLat = 7.8831, curLng = -76.6258;
+    const baseLat = 7.8831, baseLng = -76.6258;
+
+    function calcKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+      return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+    }
+
+    let map, marker;
+    window.addEventListener('load', () => {
+      if (typeof L !== 'undefined' && document.getElementById('gpsMap')) {
+        map = L.map('gpsMap').setView([curLat, curLng], 10);
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { attribution: 'Esri' }).addTo(map);
+        marker = L.marker([curLat, curLng], { draggable: true }).addTo(map);
+        function setCoords(lat, lng) {
+          curLat = +lat.toFixed(5);
+          curLng = +lng.toFixed(5);
+          marker.setLatLng([curLat, curLng]);
+          updateCfg();
+        }
+        map.on('click', e => setCoords(e.latlng.lat, e.latlng.lng));
+        marker.on('dragend', () => { const p = marker.getLatLng(); setCoords(p.lat, p.lng); });
+      }
+    });
+
+    document.getElementById('geoBtn').addEventListener('click', () => {
+      if (!navigator.geolocation) return;
+      navigator.geolocation.getCurrentPosition(pos => {
+        curLat = +pos.coords.latitude.toFixed(5);
+        curLng = +pos.coords.longitude.toFixed(5);
+        if (map && marker) { map.setView([curLat, curLng], 14); marker.setLatLng([curLat, curLng]); }
+        updateCfg();
+      });
+    });
+
+    document.querySelectorAll('#opGroup .opt-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#opGroup .opt-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        curOp = btn.dataset.op;
+        updateCfg();
+      });
+    });
+
+    const sitesRange = document.getElementById('sitesRange');
+    const riskSel = document.getElementById('riskSel');
+    const cmpName = document.getElementById('cmpName');
+    const cntName = document.getElementById('cntName');
+    [sitesRange, riskSel, cmpName, cntName].forEach(el => el.addEventListener('input', updateCfg));
+
+    function buildMsg() {
+      const sites = sitesRange.value;
+      const risk = riskSel.value;
+      const km = calcKm(baseLat, baseLng, curLat, curLng);
+      const srvs = servicesList.filter(s => selectedSrvs.has(s.id)).map(s => `• [${s.code}] ${t(s.title)}`).join('\n');
+      let msg = `${t('Hola David (BIOCERT AGROASESORES), solicito propuesta técnica:')}\n\n`;
+      if (cmpName.value.trim()) msg += `*${t('Empresa / Finca:')}* ${cmpName.value.trim()}\n`;
+      if (cntName.value.trim()) msg += `*${t('Contacto:')}* ${cntName.value.trim()}\n`;
+      msg += `*${t('Operación:')}* ${t(curOp)}\n*${t('Sitios / Riesgo:')}* ${sites} | ${t(risk)}\n*GPS:* ${curLat}, ${curLng} (~${km} km ${t('de Apartadó')})\n\n*${t('Servicios:')}*\n${srvs || '• ' + t('Por definir')}`;
+      return msg;
+    }
+
+    function updateCfg() {
+      const sites = sitesRange.value;
+      const risk = riskSel.value;
+      const km = calcKm(baseLat, baseLng, curLat, curLng);
+      const cov = t(km <= 65 ? 'Local Urabá' : 'Nacional');
+      const sitesLabel = `${sites} ${t(sites == 1 ? 'sitio' : 'sitios')}`;
+
+      document.getElementById('sitesTxt').textContent = sitesLabel;
+      document.getElementById('sOp').textContent = t(curOp);
+      document.getElementById('sSR').textContent = `${sitesLabel} • ${t(risk)}`;
+      document.getElementById('sGps').textContent = `${curLat}, ${curLng}`;
+      document.getElementById('sDist').textContent = `${km} km (${cov})`;
+      document.getElementById('coordReadout').textContent = `${curLat}, ${curLng} (${km} km ${t('desde Apartadó')})`;
+
+      const picked = servicesList.filter(s => selectedSrvs.has(s.id));
+      document.getElementById('sList').innerHTML = picked.length
+        ? picked.map(s => `<li><i class="fa-solid fa-check" style="color:var(--neon);margin-right:6px"></i>${t(s.title)}</li>`).join('')
+        : `<li style="color:var(--mute)">${t('Selecciona al menos un servicio.')}</li>`;
+
+      document.getElementById('waSendBtn').href = `https://wa.me/573202195973?text=${encodeURIComponent(buildMsg())}`;
+    }
+
+    document.getElementById('copyBtn').addEventListener('click', () => {
+      const ta = document.createElement('textarea');
+      ta.value = buildMsg();
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      const ok = document.getElementById('copyOk');
+      ok.style.display = 'block';
+      setTimeout(() => ok.style.display = 'none', 2500);
+    });
+
+    renderCfgChecks();
+    updateCfg();
+
+    // 7. ANIMACIONES, PROGRESO DE LECTURA Y TEMA
+    let tStep = 0;
+    setInterval(() => {
+      tStep = (tStep + 1) % 3;
+      document.querySelectorAll('#traceFlow .trace-node').forEach((n, i) => n.classList.toggle('active', i === tStep));
+    }, 2800);
+
+    function tickClock() {
+      const el = document.getElementById('liveClock');
+      if (!el) return;
+      try { el.textContent = 'COL ' + new Date().toLocaleTimeString('es-CO', { timeZone: 'America/Bogota', hour: '2-digit', minute: '2-digit' }); } catch (e) {}
+    }
+    tickClock();
+    setInterval(tickClock, 15000);
+
+    const readProgress = document.getElementById('readProgress');
+    const backToTopBtn = document.getElementById('backToTopBtn');
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (docHeight > 0 && readProgress) {
+        const pct = Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100));
+        readProgress.style.width = pct + '%';
+      }
+      if (backToTopBtn) {
+        backToTopBtn.classList.toggle('show', window.scrollY > 420);
+      }
+    });
+
+    if (backToTopBtn) {
+      backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const themeIcon = document.getElementById('themeIcon');
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener('click', () => {
+        const isLight = document.body.classList.toggle('light-theme');
+        if (themeIcon) {
+          themeIcon.className = isLight ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+        }
+      });
+    }
+
+    const mobMenuBtn = document.getElementById('mobMenuBtn');
+    const mobDrawer = document.getElementById('mobDrawer');
+    if (mobMenuBtn && mobDrawer) {
+      const menuIcon = mobMenuBtn.querySelector('i');
+      const setMenu = open => {
+        mobDrawer.classList.toggle('open', open);
+        mobMenuBtn.setAttribute('aria-expanded', String(open));
+        menuIcon.className = open ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+        // El menú nunca supera el espacio visible bajo el encabezado
+        if (open) mobDrawer.style.maxHeight = (window.innerHeight - mobMenuBtn.closest('header').getBoundingClientRect().bottom) + 'px';
+      };
+      mobMenuBtn.addEventListener('click', () => setMenu(!mobDrawer.classList.contains('open')));
+      document.addEventListener('click', e => {
+        if (!mobDrawer.contains(e.target) && !mobMenuBtn.contains(e.target)) setMenu(false);
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && mobDrawer.classList.contains('open')) { setMenu(false); mobMenuBtn.focus(); }
+      });
+      window.addEventListener('resize', () => setMenu(false));
+      mobDrawer.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => setMenu(false));
+      });
+    }
+
+    // 8. CALCULADORA DE CARENCIA (PHI / LMR)
+    const phiDate = document.getElementById('phiDate');
+    const phiDays = document.getElementById('phiDays');
+    const phiResult = document.getElementById('phiResult');
+    function updatePhi() {
+      if (!phiDate || !phiDays || !phiResult) return;
+      if (!phiDate.value) {
+        const today = new Date();
+        phiDate.value = today.toISOString().split('T')[0];
+      }
+      const base = new Date(phiDate.value + 'T12:00:00');
+      const days = parseInt(phiDays.value, 10) || 0;
+      if (!isNaN(base.getTime())) {
+        base.setDate(base.getDate() + days);
+        phiResult.textContent = base.toLocaleDateString(currentLang === 'en' ? 'en-US' : 'es-CO', { day: '2-digit', month: 'short', year: 'numeric' });
+      }
+    }
+    if (phiDate && phiDays) {
+      phiDate.addEventListener('change', updatePhi);
+      phiDays.addEventListener('input', updatePhi);
+      updatePhi();
+    }
+
+    // 9. REVEAL SUAVE
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal-sec').forEach(sec => revealObs.observe(sec));
+  </script>
+</body>
+</html>
